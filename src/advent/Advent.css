@@ -1,0 +1,123 @@
+/* The Advent calendar: a 6 × 4 grid of doors (4 × 6 on phones), and the Christmas tabs. */
+.advent-body {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  padding-bottom: 0.8rem;
+}
+.advent-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.advent-door {
+  aspect-ratio: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: var(--radius-s);
+  background: linear-gradient(135deg, #b8323f, #8e1f2b);
+  color: #fff;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  box-shadow: var(--shadow);
+}
+.advent-door.shut {
+  opacity: 0.7;
+}
+.advent-door.opened {
+  background: var(--card);
+  border: 3px dashed var(--line);
+}
+.advent-door.today {
+  background: linear-gradient(135deg, #e0a526, #c27d0e);
+  animation: advent-wiggle 1.6s ease-in-out infinite;
+}
+@keyframes advent-wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+.advent-shut {
+  text-align: center;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.advent-inside {
+  text-align: center;
+}
+.advent-inside h2 {
+  font-size: 2rem;
+}
+.advent-english {
+  color: var(--muted);
+}
+.advent-read {
+  width: var(--tap);
+  padding: 0;
+  border-radius: 50%;
+  flex: none;
+  margin-left: auto;
+}
+.christmas-world {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: 0.8rem;
+}
+.christmas-country .card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.christmas-flag {
+  width: 40px;
+  height: 30px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.christmas-words {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  text-align: center;
+}
+.christmas-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 44rem;
+}
+.christmas-choices button {
+  min-height: 4.4rem;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  overflow-wrap: anywhere;
+}
+.christmas-choices button.right {
+  background: var(--mint-soft, var(--card));
+  border-color: var(--mint);
+}
+.christmas-choices button.wrong {
+  background: var(--red-soft);
+  border-color: var(--red);
+}
+@media (max-width: 600px) {
+  .advent-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .christmas-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

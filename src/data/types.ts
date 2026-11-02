@@ -137,6 +137,8 @@ export interface Progress {
   recent: Partial<Record<Subject, number[]>>
   /** Fingerprints of the questions asked lately (newest last, at most MAX_ASKED per subject): new rounds avoid them. */
   asked: Partial<Record<Subject, string[]>>
+  /** Advent doors opened ("YYYY-12-DD"). */
+  doors: string[]
   updatedAt: number
 }
 
@@ -179,7 +181,7 @@ export const DEFAULT_SETTINGS: Settings = {
 /** How many recent questions per subject a new round avoids (about 6 rounds of 50, or 30 of 10). */
 export const MAX_ASKED = 300
 
-export const EMPTY_PROGRESS: Progress = { stars: {}, missions: {}, scores: {}, attempts: {}, mistakes: [], levels: {}, recent: {}, asked: {}, updatedAt: 0 }
+export const EMPTY_PROGRESS: Progress = { stars: {}, missions: {}, scores: {}, attempts: {}, mistakes: [], levels: {}, recent: {}, asked: {}, doors: [], updatedAt: 0 }
 
 export const MAX_MISTAKES = 200
 export const EMPTY_USAGE: Usage = { days: {}, earnedUsed: {}, updatedAt: 0 }

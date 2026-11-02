@@ -8,6 +8,8 @@ import { CallsCard } from '@/media/CallsCard'
 import { animalOfTheDay } from '@/lessons/data'
 import { animalName } from '@/lessons/text'
 import { starsFor } from '@/lessons/ladder'
+import { adventShown } from '@/advent/advent'
+import { AdventScreen } from '@/advent/AdventScreen'
 import { LibraryScreen, type Shelf } from '@/library/LibraryScreen'
 import { WorldMap } from '@/maps/WorldMap'
 import { MissionScreen } from '@/missions/MissionScreen'
@@ -33,6 +35,7 @@ export function Home({ onPlay }: { onPlay: (id: ItemId) => void }) {
   /** The library opens straight from the home screen (places of the world were hard to find on Learn). */
   const [shelf, setShelf] = useState<Shelf | null>(null)
   const [map, setMap] = useState(false)
+  const [advent, setAdvent] = useState(false)
   const tiles = [...itemsIn('games'), ...itemsIn('media')].filter((id) => ITEMS[id].ready)
 
   return (
@@ -47,6 +50,8 @@ export function Home({ onPlay }: { onPlay: (id: ItemId) => void }) {
           <BirthdaysCard />
         </div>
         <section className="play-row">
+          {/* In December the Advent calendar comes first. */}
+          {adventShown(now) && <ItemTile id="advent" onOpen={() => setAdvent(true)} />}
           <ItemTile id="worldmap" onOpen={() => setMap(true)} />
           {(['places', 'animals'] as const).map((id) => (
             <ItemTile key={id} id={id} onOpen={() => setShelf(id)} />
@@ -58,6 +63,7 @@ export function Home({ onPlay }: { onPlay: (id: ItemId) => void }) {
         {mission && <MissionScreen subject={mission} onClose={() => setMission(null)} />}
         {shelf && <LibraryScreen shelf={shelf} onClose={() => setShelf(null)} />}
         {map && <WorldMap onClose={() => setMap(false)} />}
+        {advent && <AdventScreen onClose={() => setAdvent(false)} />}
       </div>
       <DidYouKnow />
     </div>

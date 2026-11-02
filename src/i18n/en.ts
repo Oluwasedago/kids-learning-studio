@@ -35,6 +35,7 @@ export const en = {
     animals: 'Animals',
     places: 'Places of the world',
     khankids: 'Khan Academy Kids',
+    advent: 'Advent calendar',
     worldmap: 'World map',
     memory: 'Memory',
     builder: 'Word builder',
@@ -56,6 +57,7 @@ export const en = {
     animals: 'Real photos of animals, and where they live',
     places: 'Famous places, country by country',
     khankids: 'Free app: stories, reading, phonics, maths (in English)',
+    advent: '24 doors in December: a picture, a word, a winter fact',
     worldmap: 'Tap a country: flag, capital, people, languages',
     memory: 'Remembering, and reading words',
     builder: 'Spelling words letter by letter',
@@ -163,6 +165,15 @@ export const en = {
   },
   khanKids: {
     note: 'Opens the free Khan Academy Kids app (or its store page to install it). Its time is not counted here.',
+  },
+  advent: {
+    tabs: { doors: 'Calendar', world: 'Christmas around the world', words: 'Christmas words' },
+    door: (day: number) => `Door ${day}`,
+    sleeps: (n: number) => (n === 1 ? 'One more sleep, then you can open this door!' : `${n} more sleeps, then you can open this door!`),
+    inEnglish: 'In English',
+    wordsHelp: (language: string) => `Which word goes with the picture? (${language})`,
+    wordsLater: (n: number) => `Open ${n} doors first, then you can play with their words.`,
+    note: 'Shown from 1 to 31 December. Winter, food, decorations and customs; nothing religious.',
   },
   library: {
     title: 'Library',

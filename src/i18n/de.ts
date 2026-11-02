@@ -33,6 +33,7 @@ export const de: Strings = {
     animals: 'Tiere',
     places: 'Orte der Welt',
     khankids: 'Khan Academy Kids',
+    advent: 'Adventskalender',
     worldmap: 'Weltkarte',
     memory: 'Memory',
     builder: 'Wörter bauen',
@@ -53,6 +54,7 @@ export const de: Strings = {
     animals: 'Echte Fotos von Tieren und wo sie leben',
     places: 'Berühmte Orte, Land für Land',
     khankids: 'Kostenlose App: Geschichten, Lesen, Laute, Mathe (auf Englisch)',
+    advent: '24 Türchen im Dezember: ein Bild, ein Wort, ein Winter-Wissen',
     worldmap: 'Tippe auf ein Land: Flagge, Hauptstadt, Menschen, Sprachen',
     memory: 'Merken und Wörter lesen',
     builder: 'Wörter Buchstabe für Buchstabe schreiben',
@@ -179,6 +181,15 @@ export const de: Strings = {
   },
   khanKids: {
     note: 'Öffnet die kostenlose App Khan Academy Kids (oder ihre Store-Seite zum Installieren). Ihre Zeit wird hier nicht gezählt.',
+  },
+  advent: {
+    tabs: { doors: 'Kalender', world: 'Weihnachten in aller Welt', words: 'Weihnachtswörter' },
+    door: (day: number) => `Türchen ${day}`,
+    sleeps: (n: number) => (n === 1 ? 'Noch einmal schlafen, dann darfst du dieses Türchen öffnen!' : `Noch ${n}-mal schlafen, dann darfst du dieses Türchen öffnen!`),
+    inEnglish: 'Auf Englisch',
+    wordsHelp: (language: string) => `Welches Wort passt zum Bild? (${language})`,
+    wordsLater: (n: number) => `Öffne erst ${n} Türchen, dann kannst du mit ihren Wörtern spielen.`,
+    note: 'Wird vom 1. bis 31. Dezember gezeigt. Winter, Essen, Schmuck und Bräuche; nichts Religiöses.',
   },
   library: {
     title: 'Bibliothek',

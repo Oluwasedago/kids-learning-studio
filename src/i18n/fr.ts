@@ -33,6 +33,7 @@ export const fr: Strings = {
     animals: 'Animaux',
     places: 'Lieux du monde',
     khankids: 'Khan Academy Kids',
+    advent: 'Calendrier de l’Avent',
     worldmap: 'Carte du monde',
     memory: 'Memory',
     builder: 'Construis le mot',
@@ -53,6 +54,7 @@ export const fr: Strings = {
     animals: 'De vraies photos d’animaux, et où ils vivent',
     places: 'Des lieux célèbres, pays par pays',
     khankids: 'Application gratuite : histoires, lecture, sons, maths (en anglais)',
+    advent: '24 portes en décembre : une image, un mot, un fait sur l’hiver',
     worldmap: 'Touche un pays : drapeau, capitale, habitants, langues',
     memory: 'Mémoriser et lire des mots',
     builder: 'Écrire des mots lettre par lettre',
@@ -179,6 +181,15 @@ export const fr: Strings = {
   },
   khanKids: {
     note: 'Ouvre l’application gratuite Khan Academy Kids (ou sa page de boutique pour l’installer). Son temps n’est pas compté ici.',
+  },
+  advent: {
+    tabs: { doors: 'Calendrier', world: 'Noël dans le monde', words: 'Mots de Noël' },
+    door: (day: number) => `Porte ${day}`,
+    sleeps: (n: number) => (n === 1 ? 'Encore une nuit, et tu pourras ouvrir cette porte !' : `Encore ${n} nuits, et tu pourras ouvrir cette porte !`),
+    inEnglish: 'En anglais',
+    wordsHelp: (language: string) => `Quel mot va avec l’image ? (${language})`,
+    wordsLater: (n: number) => `Ouvre d’abord ${n} portes, ensuite tu pourras jouer avec leurs mots.`,
+    note: 'Affiché du 1er au 31 décembre. L’hiver, la cuisine, les décorations et les coutumes ; rien de religieux.',
   },
   library: {
     title: 'Bibliothèque',
