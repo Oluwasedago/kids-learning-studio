@@ -9,7 +9,7 @@ Legend: **done** · **to verify** (built, needs checking on a device or with a s
 | App shell, offline start, GitHub Pages deploy, brand icons | done; offline start fixed 24 Oct 2026 (the service worker saved almost nothing before); daily update check and "Update now" for parents |
 | Setup wizard (birth month + year, school class, language), demo, restore on first start | done |
 | Two-layer access control (on/off → earn/open, unlock for today with PIN) | done |
-| Forgotten PIN: recovery code, or a reset after 24 hours | done |
+| Forgotten PIN: an email or secret word given at setup, a recovery code, or a reset after 24 hours | done |
 | Missions: 10, 25 or 50 questions (parent's choice), one try each (green right / red wrong, the answer never shown), pass mark 70 %, a star per 10 questions, earned time | done |
 | Skills ladder by school class (58 skills, Stage 0–6), adaptive within one stage of the class | done |
 | Learning streak like Duolingo: days in a row, earned streak freezes, milestones, shown to parents | done |
@@ -25,6 +25,11 @@ Legend: **done** · **to verify** (built, needs checking on a device or with a s
 | Media: radio (Die Maus / WDR, Fun Kids, Mon Petit France Inter, Babyradio in Spanish) | to verify: each station's terms for other players (none published); whether Babyradio has adverts |
 | Media: story speed (slow, a bit slower, normal) | done |
 | Media: video library (how things are made / work, live animal cams; official channels) | done; run `node scripts/check-videos.mjs` before each release (live ids can change) |
+| English as a foreign language: own level (two stages below the class in German or French), help line in the app language | done; the two-stage gap is ASSUMED from schools starting English in the third year |
+| Questions not repeated too soon (last 300 per subject avoided) and bigger word lists and question banks | done |
+| Story feeds (English and German) built daily by the deploy workflow; Kooky Kids World as links | done; feeds' terms to verify like the radio |
+| Advent calendar (December), Christmas around the world, Christmas words | done |
+| Khan Academy Kids card (off by default) | done; opening the installed app on Fire to verify |
 | Phone layout (320–390 px, larger text) | done; checked automatically for overflow on every screen |
 | Media: LibriVox stories (public domain) | done; recordings are public domain in the USA, to verify per country |
 | Media: parent-approved YouTube videos (youtube-nocookie) | done |

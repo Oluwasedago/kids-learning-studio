@@ -38,20 +38,27 @@ Developed by Oluwasedago.
   *open* or *earned* (locked until missions are done). A parent can also unlock an item for today with the PIN.
 - **Games:** memory, word builder, picture puzzle, snake, and code breaker (decode secret messages with a picture or
   number code, in the app language).
-- **Media:** children's radio, classic stories read aloud (public domain), a video library (how things are made and how
+- **Media:** children's radio; stories in English (LibriVox classics, Storynory, and Kooky Kids World, which opens
+  on its own website) and German (Betthupferl, Ohrenbär, Gute Nacht mit der Maus, Kakadu) with a language switch;
+  a video library (how things are made and how
   things work, from official channels such as Sesame Street, SciShow Kids, Die Maus and C'est pas sorcier, plus live
   animal cams from aquariums and nature parks) and YouTube videos a parent adds. **Family calls:** one tap to call someone the parent added.
-- **Library: animals and places of the world.** Real photos of 40 animals (where they live, a true fact) and 40
+- **Library: animals and places of the world.** Real photos of 40 animals (where they live, a true fact) and 60
   famous places by country (from the Eiffel Tower to the National Theatre in Lagos), read aloud; World missions ask
   about them with photos.
 - **World map.** Tap any country: its flag, capital, how many people live there, its size compared with Germany,
   languages, money and neighbours (tap one to go there), read aloud. A quiz asks "Where is …?": continents for
   younger children, countries later. Works offline once opened.
+- **Advent calendar in December.** 24 doors (a picture, a word in the app language and in English, a winter fact),
+  Christmas around the world in eight countries, and a Christmas word game. Secular; parents can switch it off.
+- **Khan Academy Kids** (off until a parent switches it on): a card on Learn that opens the free app or its store page.
 - **Did you know?** A random fact about space, science, nature, the world or history.
 - **Reports for parents:** day, week or month; skills that need help and recent wrong answers; sent by email from
   the parent's own mail app.
 - **English, Deutsch, Français.** The app follows the device language; parents can change it. Maths, the world,
   patterns and the facts are in the chosen language; the English lessons and the word games stay in English.
+  English has its own level: in German or French it starts two stages below the class (English as a foreign
+  language), with a line in the app language saying what to do; parents can set it.
 - **Reading aloud with a mute button.** A round speaker button in the top bar on every screen mutes all reading
   (radio and stories keep playing). Only one thing is read at a time; tapping a speaker button again stops it;
   leaving a screen stops it.
@@ -61,7 +68,8 @@ Developed by Oluwasedago.
 
 Everything the child does is saved only on the device (in the browser's own storage). There are no accounts,
 no analytics and no adverts in the app. The app contacts other services only when the child plays something
-from them: the radio station's stream, the Internet Archive for stories, and YouTube for videos a parent added.
+from them: the radio station's stream, the story's broadcaster or the Internet Archive, and YouTube for videos.
+The story list is read from the broadcasters' feeds when the site is built (once a day), not by the app.
 Reports leave the device only when a parent sends them from their own mail app.
 
 ## Credits and licences
