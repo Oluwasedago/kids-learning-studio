@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hashPin, makePin, newRecoveryCode, normalizeCode, pinMatches, RESET_WAIT_MS, resetReadyAt } from './pin'
+import { hashPin, makePin, MIN_ANSWER, normalizeAnswer, newRecoveryCode, normalizeCode, pinMatches, RESET_WAIT_MS, resetReadyAt } from './pin'
 
 describe('parent PIN', () => {
   it('stores a salted hash and checks a PIN against it', async () => {
@@ -23,5 +23,13 @@ describe('parent PIN', () => {
   it('a reset without the code waits 24 hours', () => {
     expect(resetReadyAt(1000)).toBe(1000 + RESET_WAIT_MS)
     expect(RESET_WAIT_MS).toBe(86_400_000)
+  })
+  it('an email or secret word matches whatever the capitals and spaces, and is stored only as a hash', async () => {
+    const stored = await makePin(normalizeAnswer(' Parent@Example.com '))
+    expect(stored.hash).not.toContain('parent')
+    expect(await pinMatches(normalizeAnswer('parent@example.COM'), stored)).toBe(true)
+    expect(await pinMatches(normalizeAnswer('other@example.com'), stored)).toBe(false)
+    expect(normalizeAnswer('  blue   Whale ')).toBe('blue whale')
+    expect(MIN_ANSWER).toBeGreaterThanOrEqual(4)
   })
 })

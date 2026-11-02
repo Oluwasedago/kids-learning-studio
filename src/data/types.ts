@@ -61,6 +61,8 @@ export interface Settings {
   pin: { salt: string; hash: string; iterations: number } | null
   /** The recovery code for a forgotten PIN, stored only as a hash like the PIN. null on devices set up before it. */
   recovery: { salt: string; hash: string; iterations: number } | null
+  /** The parent's email address or secret word for a forgotten PIN, stored only as a hash (see parent/pin.ts). */
+  recoveryAnswer: { salt: string; hash: string; iterations: number } | null
   /** A reset asked for without the recovery code: possible 24 hours after `requestedAt`; the right PIN cancels it. */
   pinReset: { requestedAt: number } | null
   access: Record<ItemId, AccessRule>
@@ -163,6 +165,7 @@ export const DEFAULT_SETTINGS: Settings = {
   readAloud: true,
   pin: null,
   recovery: null,
+  recoveryAnswer: null,
   pinReset: null,
   // Filled by the setup wizard (access/starter.ts); this default only matters before the wizard has run.
   access: {} as Record<ItemId, AccessRule>,

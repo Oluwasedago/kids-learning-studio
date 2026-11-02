@@ -53,3 +53,13 @@ export const RESET_WAIT_MS = 24 * 60 * 60 * 1000
 
 /** When a requested reset becomes possible (ms since 1970). */
 export const resetReadyAt = (requestedAt: number) => requestedAt + RESET_WAIT_MS
+
+/**
+ * The parent's email address or secret word for a forgotten PIN, made comparable: no spaces at the ends, one
+ * space between words, small letters ("Parent@Example.com " = "parent@example.com"). Stored only as a hash, like
+ * the PIN. No email is sent: the app has no server; the address is only something the parent will remember.
+ */
+export const normalizeAnswer = (answer: string) => answer.trim().replace(/\s+/g, ' ').toLowerCase()
+
+/** An answer must be at least this long (an email address or a word nobody guesses easily). */
+export const MIN_ANSWER = 4

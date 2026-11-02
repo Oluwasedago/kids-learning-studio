@@ -2,7 +2,7 @@ import { X } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { useStudio } from '@/app/studio'
 import { LOCALES, useLang, useT } from '@/i18n'
-import { makePin, newRecoveryCode, normalizeCode, pinMatches, resetReadyAt } from './pin'
+import { makePin, MIN_ANSWER, newRecoveryCode, normalizeAnswer, normalizeCode, pinMatches, resetReadyAt } from './pin'
 import { PinPad } from './PinPad'
 
 type Step = 'enter' | 'create' | 'confirm' | 'code' | 'forgot'
@@ -122,7 +122,17 @@ function Forgot({ onNewPin, onBack, onClose }: { onNewPin: () => void; onBack: (
   const [typed, setTyped] = useState('')
   const [error, setError] = useState('')
   const [checking, setChecking] = useState(false)
+  const [answer, setAnswer] = useState('')
+  const [answerError, setAnswerError] = useState('')
   const reset = settings.pinReset
+  // The email address or secret word given at setup: the right one lets a new PIN be chosen at once.
+  const checkAnswer = async () => {
+    setChecking(true)
+    const ok = settings.recoveryAnswer !== null && (await pinMatches(normalizeAnswer(answer), settings.recoveryAnswer))
+    setChecking(false)
+    if (ok) onNewPin()
+    else setAnswerError(t.recovery.answerWrong)
+  }
   const ready = reset !== null && now.getTime() >= resetReadyAt(reset.requestedAt)
 
   const check = async () => {
@@ -135,6 +145,26 @@ function Forgot({ onNewPin, onBack, onClose }: { onNewPin: () => void; onBack: (
 
   return (
     <Box title={t.recovery.forgotTitle} onClose={onClose}>
+      {settings.recoveryAnswer && (
+        <form
+          className="recovery-form"
+          onSubmit={(e) => {
+            e.preventDefault()
+            void checkAnswer()
+          }}
+        >
+          <label className="field">
+            <span>{t.recovery.answerAsk}</span>
+            <input value={answer} autoComplete="off" spellCheck={false} onChange={(e) => (setAnswer(e.target.value), setAnswerError(''))} />
+          </label>
+          <p className="pin-error" role="alert">
+            {answerError}
+          </p>
+          <button type="submit" disabled={normalizeAnswer(answer).length < MIN_ANSWER || checking}>
+            {t.recovery.answerCheck}
+          </button>
+        </form>
+      )}
       {settings.recovery && (
         <form
           className="recovery-form"

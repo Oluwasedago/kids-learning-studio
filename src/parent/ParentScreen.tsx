@@ -13,6 +13,7 @@ import { updateNow } from '@/shared/autoUpdate'
 import { Emoji } from '@/shared/Emoji'
 import { AccessEditor, ChildEditor } from './editors'
 import { ParentGate, RecoveryCode } from './ParentGate'
+import { RecoveryAnswerField } from './RecoveryAnswer'
 import { makePin, newRecoveryCode, normalizeCode } from './pin'
 import './Parent.css'
 
@@ -591,6 +592,7 @@ function SecurityCard() {
       {done && <p role="status">{t.parent.pinChanged}</p>}
       <small className="muted">{settings.recovery ? t.parent.recoveryNote : t.parent.noRecoveryCode}</small>
       {code && <RecoveryCode code={code} onDone={() => setCode('')} />}
+      <RecoveryAnswerField />
       <small className="muted">{t.parent.deleteNote}</small>
       {changePin && (
         <ParentGate

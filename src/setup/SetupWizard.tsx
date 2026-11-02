@@ -8,6 +8,7 @@ import { LANGS, useLang, useT } from '@/i18n'
 import { guessSystem } from '@/lessons/classes'
 import { AccessEditor, ChildEditor } from '@/parent/editors'
 import { ParentGate } from '@/parent/ParentGate'
+import { RecoveryAnswerField } from '@/parent/RecoveryAnswer'
 import { Emoji } from '@/shared/Emoji'
 import { startDemo } from './demo'
 import './Setup.css'
@@ -71,14 +72,14 @@ export function SetupWizard() {
               <Emoji name={settings.pin ? 'sparkles' : 'locked'} size={32} /> {settings.pin ? t.setup.pinSet : t.setup.pinNotSet}
             </p>
             <button onClick={() => setAskPin(true)}>{settings.pin ? t.setup.pinChange : t.setup.pinChoose}</button>
+            {/* For a forgotten PIN later: an email address or a secret word, asked for when a reset is started. */}
+            {settings.pin && <RecoveryAnswerField />}
             <Nav onBack={() => go('child')} onNext={toAccess} nextDisabled={!settings.pin} />
             {askPin && (
               <ParentGate
                 change
-                onOpen={() => {
-                  setAskPin(false)
-                  toAccess()
-                }}
+                // Stays on this page: the parent can now give an email or secret word for a forgotten PIN.
+                onOpen={() => setAskPin(false)}
                 onClose={() => setAskPin(false)}
               />
             )}
