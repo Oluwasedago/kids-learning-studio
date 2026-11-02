@@ -46,6 +46,26 @@ licences and records the credits in `src/library/photo-credits.json` (the app sh
 | places/sugarloaf.jpg | Arne Müseler | CC BY-SA 3.0 de | https://commons.wikimedia.org/wiki/File:P%C3%A3o_de_A%C3%A7ucar_-_Sugarloaf_Mountain_-_Zuckerhut_-_2022.jpg |
 | places/maasai-mara.jpg | Danijel Mihajlovic | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Masai_Mara_at_Sunset.jpg |
 | places/schonbrunn.jpg | C.Stadler/Bwag | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Wien_-_Schloss_Sch%C3%B6nbrunn.JPG |
+| places/zugspitze.jpg | Octagon | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Zugspitze_2.JPG |
+| places/elbphilharmonie.jpg | Evgenii Salganik | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Elbphilharmonie_2025.jpg |
+| places/miniatur-wunderland.jpg | Bildersindtoll | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Miniatur_wunderland.jpg |
+| places/wadden-sea.jpg | Ralf Roletschek | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:13-09-29-nordfriesisches-wattenmeer-RalfR-19.jpg |
+| places/yankari.jpg | Kambai Akau | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Wikki_Warm_Spring_Spring_in_Yankari_Game_Reserve_01.jpg |
+| places/aso-rock.jpg | Mark Fischer | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Aso_Rock_as_seen_from_the_IBB_golf_course_in_Abuja,_Nigeria.jpg |
+| places/obudu.jpg | Dotun55 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Fair_weather_clouds_on_Obudu_mountains.jpg |
+| places/niagara-falls.jpg | Saffron Blaze | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg |
+| places/great-barrier-reef.jpg | NASA/Kjell Lindgren | Public domain | https://commons.wikimedia.org/wiki/File:ISS-45_StoryOfWater,_Great_Barrier_Reef,_Australia.jpg |
+| places/mount-everest.jpg | Rdevany | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg |
+| places/iguazu-falls.jpg | Mariordo (Mario Roberto Durán Ortiz) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aerial_Foz_de_Igua%C3%A7u_26_Nov_2005.jpg |
+| places/venice.jpg | kallerna | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Venezia_aerial_view.jpg |
+| places/matterhorn.jpg | Photo: chil, on Camptocamp.org Derivative work:Zacharie Grossen | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg |
+| places/tokyo-skytree.jpg | Kakidai | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg |
+| places/giants-causeway.jpg | code poet on flickr. | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Causeway-code_poet-4.jpg |
+| places/london-eye.jpg | Khamtran | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:London-Eye-2009.JPG |
+| places/mount-rushmore.jpg | Thomas Wolf, www.foto-tw.de | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Mount_Rushmore_detail_view_(100MP).jpg |
+| places/strokkur.jpg | Christoph Strässler from Oberdorf BL, Schweiz | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Strokkur_Geysir_(14135319580)_(cropped).jpg |
+| places/ha-long-bay.jpg | Taewangkorea | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg |
+| places/panama-canal.jpg | Adam Jones | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Container_Ship_Enters_Miraflores_Locks_-_Panama_Canal.jpg |
 | animals/fox.jpg | ClaudiaTen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(cropped).jpg |
 | animals/owl.jpg | Martin Mecnarowski (http://www.photomecan.eu/) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Strix_aluco_3_(Martin_Mecnarowski).jpg |
 | animals/hedgehog.jpg | Jörg Hempel | CC BY-SA 2.0 de | https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg |
