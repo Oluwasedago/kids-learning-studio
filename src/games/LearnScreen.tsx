@@ -7,6 +7,8 @@ import { skillName } from '@/lessons/text'
 import { LibraryScreen, type Shelf } from '@/library/LibraryScreen'
 import { WorldMap } from '@/maps/WorldMap'
 import { MissionScreen } from '@/missions/MissionScreen'
+import { detectDevice } from '@/install/device'
+import { khanKidsLink } from '@/learn/khanKids'
 import { ItemTile } from '@/rewards/ItemTile'
 import { levelOf } from '@/progress/progress'
 import { Emoji } from '@/shared/Emoji'
@@ -53,6 +55,10 @@ export function LearnScreen() {
           </button>
         )
       })}
+      {/* Khan Academy Kids: a free app of its own (off until a parent switches it on); opens it or its store page. */}
+      <ItemTile id="khankids" className="game-card library-tile" onOpen={() => window.open(khanKidsLink(detectDevice(navigator.userAgent, navigator.maxTouchPoints)), '_blank', 'noopener')}>
+        <span className="game-learn">{t.itemLearn.khankids}</span>
+      </ItemTile>
       {subject && <MissionScreen subject={subject} onClose={() => setSubject(null)} />}
       {shelf && <LibraryScreen shelf={shelf} onClose={() => setShelf(null)} />}
       {map && <WorldMap onClose={() => setMap(false)} />}

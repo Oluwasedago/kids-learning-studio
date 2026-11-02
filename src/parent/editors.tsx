@@ -183,6 +183,7 @@ export function AccessEditor() {
                 <span className="access-name">
                   <b>{t.items[id]}</b>
                   {!ready && <small className="muted">{t.access.comingSoon}</small>}
+                  {id === 'khankids' && <small className="muted">{t.khanKids.note}</small>}
                   {ready && on && !rule.unlocked && rule.unlockedOn === today && <small className="pill">{t.access.unlockedToday}</small>}
                 </span>
                 <div className="segmented compact">

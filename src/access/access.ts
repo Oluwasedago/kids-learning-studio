@@ -38,7 +38,7 @@ export function starterAccess(age: number): Record<ItemId, AccessRule> {
   const out = {} as Record<ItemId, AccessRule>
   for (const id of ITEM_IDS) {
     const item = ITEMS[id]
-    out[id] = { enabled: age >= item.minAge, unlocked: item.starter === 'unlocked' }
+    out[id] = { enabled: !item.offByDefault && age >= item.minAge, unlocked: item.starter === 'unlocked' }
   }
   return out
 }

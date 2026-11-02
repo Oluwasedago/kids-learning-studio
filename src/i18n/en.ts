@@ -34,6 +34,7 @@ export const en = {
     facts: 'Did you know?',
     animals: 'Animals',
     places: 'Places of the world',
+    khankids: 'Khan Academy Kids',
     worldmap: 'World map',
     memory: 'Memory',
     builder: 'Word builder',
@@ -54,6 +55,7 @@ export const en = {
     facts: 'Facts about the world, science and history',
     animals: 'Real photos of animals, and where they live',
     places: 'Famous places, country by country',
+    khankids: 'Free app: stories, reading, phonics, maths (in English)',
     worldmap: 'Tap a country: flag, capital, people, languages',
     memory: 'Remembering, and reading words',
     builder: 'Spelling words letter by letter',
@@ -158,6 +160,9 @@ export const en = {
     hear: 'Hear it',
     needsOnline: 'The world map downloads the first time it is opened. Connect to the internet once, then it works offline too.',
     source: 'Map: Natural Earth (public domain). Facts: © mledoze/countries contributors (ODbL). People: World Bank (CC BY 4.0). Flags: flag-icons (MIT).',
+  },
+  khanKids: {
+    note: 'Opens the free Khan Academy Kids app (or its store page to install it). Its time is not counted here.',
   },
   library: {
     title: 'Library',

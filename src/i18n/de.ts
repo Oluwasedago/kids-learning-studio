@@ -32,6 +32,7 @@ export const de: Strings = {
     facts: 'Wusstest du?',
     animals: 'Tiere',
     places: 'Orte der Welt',
+    khankids: 'Khan Academy Kids',
     worldmap: 'Weltkarte',
     memory: 'Memory',
     builder: 'Wörter bauen',
@@ -51,6 +52,7 @@ export const de: Strings = {
     facts: 'Wissen über die Welt, Natur und Geschichte',
     animals: 'Echte Fotos von Tieren und wo sie leben',
     places: 'Berühmte Orte, Land für Land',
+    khankids: 'Kostenlose App: Geschichten, Lesen, Laute, Mathe (auf Englisch)',
     worldmap: 'Tippe auf ein Land: Flagge, Hauptstadt, Menschen, Sprachen',
     memory: 'Merken und Wörter lesen',
     builder: 'Wörter Buchstabe für Buchstabe schreiben',
@@ -174,6 +176,9 @@ export const de: Strings = {
     hear: 'Anhören',
     needsOnline: 'Die Weltkarte wird beim ersten Öffnen geladen. Einmal mit dem Internet verbinden, danach geht sie auch offline.',
     source: 'Karte: Natural Earth (gemeinfrei). Daten: © mledoze/countries contributors (ODbL). Einwohner: Weltbank (CC BY 4.0). Flaggen: flag-icons (MIT).',
+  },
+  khanKids: {
+    note: 'Öffnet die kostenlose App Khan Academy Kids (oder ihre Store-Seite zum Installieren). Ihre Zeit wird hier nicht gezählt.',
   },
   library: {
     title: 'Bibliothek',

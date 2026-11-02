@@ -14,6 +14,8 @@ export const ITEM_IDS = [
   // The library: animals and places of the world with real photos.
   'animals',
   'places',
+  // Khan Academy Kids: a free app of its own, opened from here (off until a parent switches it on).
+  'khankids',
   // The world map: tap a country to learn about it; a quiz to find countries and continents.
   'worldmap',
   // Our own games.
@@ -45,6 +47,8 @@ export interface Item {
    * 'locked' opens with earned time (games, videos).
    */
   starter: 'locked' | 'unlocked'
+  /** Switched off until a parent switches it on (things outside this app, e.g. Khan Academy Kids). */
+  offByDefault?: boolean
 }
 
 export const ITEMS: Record<ItemId, Item> = {
@@ -54,6 +58,7 @@ export const ITEMS: Record<ItemId, Item> = {
   patterns: { id: 'patterns', group: 'learning', emoji: 'puzzle', ready: true, minAge: 4, starter: 'unlocked' },
   facts: { id: 'facts', group: 'learning', emoji: 'light', ready: true, minAge: 4, starter: 'unlocked' },
   animals: { id: 'animals', group: 'learning', emoji: 'paws', ready: true, minAge: 4, starter: 'unlocked' },
+  khankids: { id: 'khankids', group: 'learning', emoji: 'gradcap', ready: true, minAge: 4, starter: 'unlocked', offByDefault: true },
   places: { id: 'places', group: 'learning', emoji: 'map', ready: true, minAge: 5, starter: 'unlocked' },
   worldmap: { id: 'worldmap', group: 'learning', emoji: 'globe', ready: true, minAge: 5, starter: 'unlocked' },
   memory: { id: 'memory', group: 'games', emoji: 'joystick', ready: true, minAge: 4, starter: 'locked' },
