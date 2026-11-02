@@ -9,10 +9,10 @@ import { useStopSpeechOnLeave } from '@/audio/useSpeaking'
 import type { Score } from '@/data/types'
 import { type Lang, useLang, useT } from '@/i18n'
 import { COUNTRIES, WORDS } from '@/lessons/data'
-import { LADDERS, makeRound, passMark, starsFor } from '@/lessons/ladder'
+import { LADDERS, makeRound, passMark, questionKey, starsFor } from '@/lessons/ladder'
 import { animalName, skillName } from '@/lessons/text'
 import type { Choice, Visual } from '@/lessons/question'
-import { type Answer, completeMission, levelOf, missionsFor } from '@/progress/progress'
+import { type Answer, completeMission, levelOf, missionsFor, rememberAsked } from '@/progress/progress'
 import { computeStreak, milestoneAt } from '@/progress/streak'
 import '@/progress/Streak.css'
 import { useArea } from '@/progress/usage'
@@ -40,11 +40,11 @@ export function MissionScreen({ subject, onClose }: { subject: Subject; onClose:
   const [result, setResult] = useState<{ score: Score; levelAfter: number; milestone: number | null } | null>(null)
   useArea(`mission:${subject}`)
 
-  const finish = (answers: Answer[]) => {
+  const finish = (answers: Answer[], asked: string[]) => {
     let levelAfter = level
     let milestone: number | null = null
     updateProgress((p) => {
-      const next = completeMission(p, subject, answers, { day: now, stage, counts })
+      const next = rememberAsked(completeMission(p, subject, answers, { day: now, stage, counts }), subject, asked)
       levelAfter = next.levels[subject] ?? level
       // Today's first star can lift the streak to a milestone (3, 7, 14, 30 … days): celebrate it.
       const before = computeStreak(p.stars, now)
@@ -115,12 +115,14 @@ function describe(c: Choice, lang: Lang): string {
   return '?'
 }
 
-function Quiz({ subject, level, count, onDone }: { subject: Subject; level: number; count: number; onDone: (answers: Answer[]) => void }) {
+function Quiz({ subject, level, count, onDone }: { subject: Subject; level: number; count: number; onDone: (answers: Answer[], asked: string[]) => void }) {
   const t = useT()
   const lang = useLang()
   // Questions in the app language; the English subject is always in English (it teaches English).
   const speech = subject === 'english' ? 'en' : lang
-  const [round] = useState(() => makeRound(subject, level, Math.random, count, lang))
+  const { progress } = useStudio()
+  // Questions asked in the last rounds are left out while the step still has new ones.
+  const [round] = useState(() => makeRound(subject, level, Math.random, count, lang, new Set(progress.asked?.[subject] ?? [])))
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [answers, setAnswers] = useState<Answer[]>([])
@@ -130,7 +132,7 @@ function Quiz({ subject, level, count, onDone }: { subject: Subject; level: numb
   const speaks = useCanSpeak(speech)
 
   const advance = (all: Answer[]) => {
-    if (index + 1 >= round.length) return onDone(all)
+    if (index + 1 >= round.length) return onDone(all, round.map(questionKey))
     setIndex(index + 1)
     setPicked(null)
   }

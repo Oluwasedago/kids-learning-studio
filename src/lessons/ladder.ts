@@ -117,21 +117,42 @@ export const QUESTIONS_PER_MISSION = MISSION_LENGTHS[0]
  * like "a" or "an"), it goes on with revision from the steps below, and only then repeats a question, never
  * twice in a row. Pure with a seeded `r` (tested).
  */
-export function makeRound(subject: Subject, level: number, r: Random = Math.random, count: number = QUESTIONS_PER_MISSION, lang: Lang = 'en'): Question[] {
+/**
+ * A short fingerprint of a question: the same prompt, picture and right answer, whatever the order of the buttons
+ * (FNV-1a hash, so hundreds fit in the saved progress). Pure (tested).
+ */
+export function questionKey(q: Question): string {
+  const text = JSON.stringify([q.prompt, q.visual, q.choices[q.answer]])
+  let h = 0x811c9dc5
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193)
+  return (h >>> 0).toString(36)
+}
+
+export function makeRound(
+  subject: Subject,
+  level: number,
+  r: Random = Math.random,
+  count: number = QUESTIONS_PER_MISSION,
+  lang: Lang = 'en',
+  /** Questions asked lately (questionKey): used only when a step has nothing new left. */
+  avoid: ReadonlySet<string> = new Set(),
+): Question[] {
   const steps = LADDERS[subject]
   const at = Math.max(0, Math.min(level, steps.length - 1))
   const warmUps = at > 0 ? Math.round(count / 10) : 0
   const out: Question[] = []
-  // The same question is the same prompt, picture and right answer, whatever the order of the buttons.
-  const key = (q: Question) => JSON.stringify([q.prompt, q.visual, q.choices[q.answer]])
+  const key = questionKey
   const seen = new Set<string>()
-  /** Adds up to `n` new questions from a step; gives up on the step after many tries without a new one. */
-  const fill = (step: Step, n: number, unique: boolean) => {
+  /**
+   * Adds up to `n` questions from a step: 'fresh' ones (not in this round and not asked lately), then 'unique'
+   * ones (not in this round), and only then 'repeat' (never twice in a row). Gives up on a step after many tries.
+   */
+  const fill = (step: Step, n: number, mode: 'fresh' | 'unique' | 'repeat') => {
     for (let added = 0, misses = 0; added < n && misses < 60; ) {
       const q = { ...step.make(r, lang), step: step.id }
       const k = key(q)
-      const repeatOk = !unique && (out.length === 0 || key(out[out.length - 1]) !== k)
-      if (!seen.has(k) || repeatOk) {
+      const repeatOk = mode === 'repeat' && (out.length === 0 || key(out[out.length - 1]) !== k)
+      if ((!seen.has(k) && (mode !== 'fresh' || !avoid.has(k))) || repeatOk) {
         seen.add(k)
         out.push(q)
         added++
@@ -139,9 +160,15 @@ export function makeRound(subject: Subject, level: number, r: Random = Math.rand
       } else misses++
     }
   }
-  if (warmUps > 0) fill(steps[at - 1], warmUps, true)
-  fill(steps[at], count - out.length, true)
-  for (let below = at - 1; below >= 0 && out.length < count; below--) fill(steps[below], count - out.length, true)
-  if (out.length < count) fill(steps[at], count - out.length, false)
+  if (warmUps > 0) {
+    fill(steps[at - 1], warmUps, 'fresh')
+    fill(steps[at - 1], warmUps - out.length, 'unique')
+  }
+  // The child's step: new questions first, then ones asked a while ago, then revision from the steps below.
+  fill(steps[at], count - out.length, 'fresh')
+  for (let below = at - 1; below >= 0 && out.length < count; below--) fill(steps[below], count - out.length, 'fresh')
+  fill(steps[at], count - out.length, 'unique')
+  for (let below = at - 1; below >= 0 && out.length < count; below--) fill(steps[below], count - out.length, 'unique')
+  if (out.length < count) fill(steps[at], count - out.length, 'repeat')
   return out
 }

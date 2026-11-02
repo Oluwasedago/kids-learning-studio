@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { starterAccess } from '@/access/access'
 import { EMPTY_PROGRESS } from '@/data/types'
 import { levelRange } from '@/lessons/ladder'
-import { completeMission, levelOf, missionsFor, scoreOf, weekStars } from './progress'
+import { completeMission, levelOf, missionsFor, rememberAsked, scoreOf, weekStars } from './progress'
 
 const day = new Date(2026, 9, 19, 10)
 const access = starterAccess(7)
@@ -72,5 +72,13 @@ describe('progress', () => {
   it('counts the week', () => {
     const p = { ...EMPTY_PROGRESS, stars: { '2026-10-17': 2, '2026-10-18': 1, '2026-10-19': 3, '2026-10-12': 9 } }
     expect(weekStars(p, day)).toBe(3)
+  })
+  it('remembers the newest asked questions per subject, without doubles', () => {
+    let p = rememberAsked(EMPTY_PROGRESS, 'maths', ['a', 'b'])
+    p = rememberAsked(p, 'maths', ['b', 'c'])
+    expect(p.asked.maths).toEqual(['a', 'b', 'c'])
+    const many = rememberAsked(EMPTY_PROGRESS, 'world', Array.from({ length: 400 }, (_, i) => `k${i}`))
+    expect(many.asked.world).toHaveLength(300)
+    expect(many.asked.world?.at(-1)).toBe('k399')
   })
 })

@@ -135,6 +135,8 @@ export interface Progress {
   levels: Partial<Record<Subject, number>>
   /** Recent results per subject (share right at first try, 0-1, newest last): drives the adaptive level. */
   recent: Partial<Record<Subject, number[]>>
+  /** Fingerprints of the questions asked lately (newest last, at most MAX_ASKED per subject): new rounds avoid them. */
+  asked: Partial<Record<Subject, string[]>>
   updatedAt: number
 }
 
@@ -174,7 +176,10 @@ export const DEFAULT_SETTINGS: Settings = {
   updatedAt: 0,
 }
 
-export const EMPTY_PROGRESS: Progress = { stars: {}, missions: {}, scores: {}, attempts: {}, mistakes: [], levels: {}, recent: {}, updatedAt: 0 }
+/** How many recent questions per subject a new round avoids (about 6 rounds of 50, or 30 of 10). */
+export const MAX_ASKED = 300
+
+export const EMPTY_PROGRESS: Progress = { stars: {}, missions: {}, scores: {}, attempts: {}, mistakes: [], levels: {}, recent: {}, asked: {}, updatedAt: 0 }
 
 export const MAX_MISTAKES = 200
 export const EMPTY_USAGE: Usage = { days: {}, earnedUsed: {}, updatedAt: 0 }

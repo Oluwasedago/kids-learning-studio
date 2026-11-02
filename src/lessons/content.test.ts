@@ -97,6 +97,12 @@ const FIXED_KEY: Record<string, string> = {
   'Who was the first person to walk on the Moon?': 'Neil Armstrong', 'Which planet is farthest from the Sun?': 'Neptune',
   'Which star is closest to the Earth?': 'The Sun', 'What do we call a group of stars that makes a pattern in the sky?': 'A constellation',
   'Who was the first person to travel into space?': 'Yuri Gagarin',
+  'Which is the smallest ocean?': 'The Arctic Ocean', 'Which is the longest river in Europe?': 'The Volga',
+  'Which is the biggest country in Africa?': 'Algeria', 'Which country in Africa has the most people?': 'Nigeria',
+  'Which is the highest waterfall in the world?': 'Angel Falls', 'Which is the biggest lake in Africa?': 'Lake Victoria',
+  'Which planet is the hottest?': 'Venus', 'How many planets go around our Sun?': '8', 'What goes around the Earth?': 'The Moon',
+  'Which planet do we live on?': 'Earth', 'What do astronauts wear outside their spacecraft?': 'A spacesuit',
+  'Which planet has a giant red spot, a storm bigger than the Earth?': 'Jupiter',
 }
 
 /** Works out a sum written as "a + b", "a − b", "a × b", "a ÷ b", "double n", "half of n", "1/d of n". */

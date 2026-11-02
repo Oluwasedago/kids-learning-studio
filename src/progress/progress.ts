@@ -1,5 +1,5 @@
 import { type ItemId, SUBJECTS, type Subject } from '@/access/catalogue'
-import { type AccessRule, MAX_MISTAKES, type Mistake, type Progress, type Score } from '@/data/types'
+import { type AccessRule, MAX_ASKED, MAX_MISTAKES, type Mistake, type Progress, type Score } from '@/data/types'
 import { adapt, clampLevel, LADDERS, levelRange, passMark, starsFor, startLevel } from '@/lessons/ladder'
 import { addDays, dayNumber, isoDate, mondayOf } from '@/shared/date'
 
@@ -91,4 +91,10 @@ export function scoreOf(p: Progress, subject: string, d: Date): Score | null {
   const date = isoDate(d)
   if (!(p.missions[date] ?? []).includes(subject)) return null
   return p.scores[date]?.[subject] ?? { right: 1, total: 1 }
+}
+
+/** Adds a round's questions (questionKey) to the subject's recent list, keeping the newest MAX_ASKED. Pure (tested). */
+export function rememberAsked(p: Progress, subject: Subject, keys: string[]): Progress {
+  const before = (p.asked?.[subject] ?? []).filter((k) => !keys.includes(k))
+  return { ...p, asked: { ...p.asked, [subject]: [...before, ...keys].slice(-MAX_ASKED) } }
 }

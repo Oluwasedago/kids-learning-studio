@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { SUBJECTS } from '@/access/catalogue'
 import { misspellings } from './english'
 import { classLabel, classesOf } from './classes'
-import { adapt, clampLevel, foreignEnglishStage, LADDERS, levelRange, makeRound, passMark, stageTags, starsFor, startLevel } from './ladder'
+import { adapt, clampLevel, foreignEnglishStage, LADDERS, questionKey, levelRange, makeRound, passMark, stageTags, starsFor, startLevel } from './ladder'
 import { seeded } from './question'
 
 describe('skills ladder', () => {
@@ -147,5 +147,25 @@ describe('English as a foreign language', () => {
           expect(steps, `class stage ${stage}, level ${level}`).not.toContain('past-tense')
         }
     }
+  })
+})
+
+describe('no questions again too soon', () => {
+  it('a new round avoids the questions of the last rounds while the skill has new ones', () => {
+    for (const [subject, level] of [['maths', 8], ['world', 2], ['english', 3], ['patterns', 4]] as const) {
+      const first = makeRound(subject, level, seeded(1), 10)
+      const asked = new Set(first.map(questionKey))
+      const second = makeRound(subject, level, seeded(2), 10, 'en', asked)
+      expect(second.filter((q) => asked.has(questionKey(q))), `${subject} level ${level}`).toEqual([])
+    }
+  })
+  it('still fills a round when everything was asked lately (repeats only then, never twice in a row)', () => {
+    const all = new Set(Array.from({ length: 400 }, (_, i) => makeRound('english', 4, seeded(i), 10)).flat().map(questionKey))
+    const round = makeRound('english', 4, seeded(999), 25, 'en', all)
+    expect(round).toHaveLength(25)
+  })
+  it('fingerprints ignore the order of the buttons', () => {
+    const q = { prompt: 'What is 2 + 2?', choices: [{ label: '4' }, { label: '5' }], answer: 0 }
+    expect(questionKey(q)).toBe(questionKey({ ...q, choices: [{ label: '5' }, { label: '4' }], answer: 1 }))
   })
 })

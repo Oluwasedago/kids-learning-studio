@@ -74,6 +74,36 @@ export const WORLD_RECORDS: FixedQuestion[] = [
     de: ['Wo ist der größte Regenwald der Welt?', 'Am Amazonas', 'In der Sahara', 'In den Alpen'],
     fr: ['Où se trouve la plus grande forêt tropicale du monde ?', 'En Amazonie', 'Au Sahara', 'Dans les Alpes'],
   },
+  {
+    en: ['Which is the smallest ocean?', 'The Arctic Ocean', 'The Pacific', 'The Atlantic'],
+    de: ['Welcher Ozean ist der kleinste?', 'Das Nordpolarmeer', 'Der Pazifik', 'Der Atlantik'],
+    fr: ['Quel est le plus petit océan ?', 'L’océan Arctique', 'Le Pacifique', 'L’Atlantique'],
+  },
+  {
+    en: ['Which is the longest river in Europe?', 'The Volga', 'The Rhine', 'The Thames'],
+    de: ['Welcher Fluss ist der längste in Europa?', 'Die Wolga', 'Der Rhein', 'Die Themse'],
+    fr: ['Quel est le plus long fleuve d’Europe ?', 'La Volga', 'Le Rhin', 'La Tamise'],
+  },
+  {
+    en: ['Which is the biggest country in Africa?', 'Algeria', 'Nigeria', 'Egypt'],
+    de: ['Welches Land ist das größte in Afrika?', 'Algerien', 'Nigeria', 'Ägypten'],
+    fr: ['Quel est le plus grand pays d’Afrique ?', 'L’Algérie', 'Le Nigeria', 'L’Égypte'],
+  },
+  {
+    en: ['Which country in Africa has the most people?', 'Nigeria', 'Egypt', 'Kenya'],
+    de: ['Welches Land in Afrika hat die meisten Einwohner?', 'Nigeria', 'Ägypten', 'Kenia'],
+    fr: ['Quel pays d’Afrique compte le plus d’habitants ?', 'Le Nigeria', 'L’Égypte', 'Le Kenya'],
+  },
+  {
+    en: ['Which is the highest waterfall in the world?', 'Angel Falls', 'Niagara Falls', 'Victoria Falls'],
+    de: ['Welcher Wasserfall ist der höchste der Welt?', 'Der Salto Ángel', 'Die Niagarafälle', 'Die Victoriafälle'],
+    fr: ['Quelle est la plus haute chute d’eau du monde ?', 'Le Salto Ángel', 'Les chutes du Niagara', 'Les chutes Victoria'],
+  },
+  {
+    en: ['Which is the biggest lake in Africa?', 'Lake Victoria', 'Lake Chad', 'Lake Malawi'],
+    de: ['Welcher See ist der größte in Afrika?', 'Der Victoriasee', 'Der Tschadsee', 'Der Malawisee'],
+    fr: ['Quel est le plus grand lac d’Afrique ?', 'Le lac Victoria', 'Le lac Tchad', 'Le lac Malawi'],
+  },
 ]
 
 export const SPACE: FixedQuestion[] = [
@@ -136,6 +166,36 @@ export const SPACE: FixedQuestion[] = [
     en: ['Who was the first person to travel into space?', 'Yuri Gagarin', 'Neil Armstrong', 'Christopher Columbus'],
     de: ['Wer war der erste Mensch im Weltall?', 'Juri Gagarin', 'Neil Armstrong', 'Christoph Kolumbus'],
     fr: ['Qui a été le premier humain à aller dans l’espace ?', 'Youri Gagarine', 'Neil Armstrong', 'Christophe Colomb'],
+  },
+  {
+    en: ['Which planet is the hottest?', 'Venus', 'Mercury', 'Mars'],
+    de: ['Welcher Planet ist der heißeste?', 'Venus', 'Merkur', 'Mars'],
+    fr: ['Quelle est la planète la plus chaude ?', 'Vénus', 'Mercure', 'Mars'],
+  },
+  {
+    en: ['How many planets go around our Sun?', '8', '9', '7'],
+    de: ['Wie viele Planeten kreisen um unsere Sonne?', '8', '9', '7'],
+    fr: ['Combien de planètes tournent autour de notre Soleil ?', '8', '9', '7'],
+  },
+  {
+    en: ['What goes around the Earth?', 'The Moon', 'The Sun', 'Mars'],
+    de: ['Was kreist um die Erde?', 'Der Mond', 'Die Sonne', 'Der Mars'],
+    fr: ['Qu’est-ce qui tourne autour de la Terre ?', 'La Lune', 'Le Soleil', 'Mars'],
+  },
+  {
+    en: ['Which planet do we live on?', 'Earth', 'Mars', 'Venus'],
+    de: ['Auf welchem Planeten leben wir?', 'Auf der Erde', 'Auf dem Mars', 'Auf der Venus'],
+    fr: ['Sur quelle planète vivons-nous ?', 'Sur la Terre', 'Sur Mars', 'Sur Vénus'],
+  },
+  {
+    en: ['What do astronauts wear outside their spacecraft?', 'A spacesuit', 'A raincoat', 'A swimsuit'],
+    de: ['Was tragen Astronauten außerhalb ihres Raumschiffs?', 'Einen Raumanzug', 'Einen Regenmantel', 'Einen Badeanzug'],
+    fr: ['Que portent les astronautes hors de leur vaisseau ?', 'Une combinaison spatiale', 'Un imperméable', 'Un maillot de bain'],
+  },
+  {
+    en: ['Which planet has a giant red spot, a storm bigger than the Earth?', 'Jupiter', 'Mars', 'Saturn'],
+    de: ['Welcher Planet hat einen riesigen roten Fleck, einen Sturm, größer als die Erde?', 'Jupiter', 'Mars', 'Saturn'],
+    fr: ['Quelle planète a une grande tache rouge, une tempête plus grande que la Terre ?', 'Jupiter', 'Mars', 'Saturne'],
   },
 ]
 

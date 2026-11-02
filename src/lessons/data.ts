@@ -156,7 +156,9 @@ export const PLURALS: [string, string][] = [
   ['brush', 'brushes'], ['peach', 'peaches'], ['baby', 'babies'], ['cherry', 'cherries'], ['toy', 'toys'],
   ['key', 'keys'], ['mouse', 'mice'], ['child', 'children'], ['foot', 'feet'], ['tooth', 'teeth'], ['man', 'men'],
   ['woman', 'women'], ['sheep', 'sheep'], ['leaf', 'leaves'], ['wolf', 'wolves'], ['knife', 'knives'],
-  ['tomato', 'tomatoes'], ['potato', 'potatoes'],
+  ['tomato', 'tomatoes'], ['potato', 'potatoes'], ['glass', 'glasses'], ['watch', 'watches'], ['city', 'cities'],
+  ['party', 'parties'], ['puppy', 'puppies'], ['goose', 'geese'], ['deer', 'deer'], ['loaf', 'loaves'],
+  ['shelf', 'shelves'], ['day', 'days'], ['boy', 'boys'], ['ox', 'oxen'], ['bench', 'benches'], ['story', 'stories'],
 ]
 
 export const PAST_TENSES: [string, string][] = [
@@ -164,13 +166,22 @@ export const PAST_TENSES: [string, string][] = [
   ['stop', 'stopped'], ['cry', 'cried'], ['try', 'tried'], ['run', 'ran'], ['go', 'went'], ['see', 'saw'], ['eat', 'ate'],
   ['swim', 'swam'], ['sing', 'sang'], ['sit', 'sat'], ['make', 'made'], ['take', 'took'], ['write', 'wrote'],
   ['come', 'came'], ['have', 'had'], ['say', 'said'], ['find', 'found'], ['drink', 'drank'], ['fly', 'flew'],
+  ['buy', 'bought'], ['bring', 'brought'], ['catch', 'caught'], ['teach', 'taught'], ['think', 'thought'],
+  ['sleep', 'slept'], ['keep', 'kept'], ['feel', 'felt'], ['give', 'gave'], ['ride', 'rode'], ['drive', 'drove'],
+  ['break', 'broke'], ['speak', 'spoke'], ['wear', 'wore'], ['begin', 'began'], ['throw', 'threw'], ['grow', 'grew'],
+  ['draw', 'drew'], ['build', 'built'], ['send', 'sent'], ['hold', 'held'], ['stand', 'stood'], ['win', 'won'],
+  ['help', 'helped'], ['laugh', 'laughed'], ['carry', 'carried'], ['clap', 'clapped'], ['smile', 'smiled'],
 ]
 
 export const OPPOSITES: [string, string][] = [
   ['big', 'small'], ['hot', 'cold'], ['up', 'down'], ['happy', 'sad'], ['fast', 'slow'], ['open', 'closed'],
   ['day', 'night'], ['full', 'empty'], ['wet', 'dry'], ['loud', 'quiet'], ['light', 'dark'], ['first', 'last'],
-  ['in', 'out'], ['hard', 'soft'], ['early', 'late'], ['high', 'low'],
+  ['in', 'out'], ['hard', 'soft'], ['early', 'late'], ['high', 'low'], ['clean', 'dirty'], ['rich', 'poor'],
+  ['tall', 'short'], ['near', 'far'], ['push', 'pull'], ['win', 'lose'], ['give', 'take'], ['laugh', 'cry'],
+  ['thick', 'thin'], ['sweet', 'sour'], ['inside', 'outside'], ['before', 'after'], ['strong', 'weak'], ['buy', 'sell'],
+  ['remember', 'forget'], ['always', 'never'], ['awake', 'asleep'], ['true', 'false'],
 ]
+// Not here: "old" (its opposite can be "young" or "new") and "heavy" ("light" is already the opposite of "dark").
 
 /** Words for "a" or "an" (no tricky ones like "hour" or "unicorn" at this stage). */
 export const A_AN: { word: string; emoji?: string }[] = [
@@ -178,7 +189,11 @@ export const A_AN: { word: string; emoji?: string }[] = [
   { word: 'octopus', emoji: 'animal-octopus' }, { word: 'otter', emoji: 'animal-otter' }, { word: 'umbrella', emoji: 'umbrella' },
   { word: 'fox', emoji: 'animal-fox' }, { word: 'banana', emoji: 'fruit-banana' }, { word: 'lion', emoji: 'animal-lion' },
   { word: 'pear', emoji: 'fruit-pear' }, { word: 'bear', emoji: 'animal-bear' }, { word: 'snail', emoji: 'animal-snail' },
-  { word: 'cake', emoji: 'cake' }, { word: 'bus', emoji: 'bus' },
+  { word: 'cake', emoji: 'cake' }, { word: 'bus', emoji: 'bus' }, { word: 'ant' }, { word: 'egg' }, { word: 'insect' },
+  { word: 'island' }, { word: 'onion' }, { word: 'uncle' }, { word: 'ostrich' }, { word: 'arm' }, { word: 'eagle' },
+  { word: 'oven' }, { word: 'eye' }, { word: 'orange' }, { word: 'igloo' }, { word: 'cat' }, { word: 'kite' },
+  { word: 'moon', emoji: 'moon' }, { word: 'hat' }, { word: 'train' }, { word: 'zebra', emoji: 'animal-zebra' },
+  { word: 'dog' }, { word: 'tree', emoji: 'tree' }, { word: 'sock' },
 ]
 
 /**
