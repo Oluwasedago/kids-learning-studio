@@ -369,6 +369,20 @@ describe('lesson content is right', () => {
     }
   })
 
+  it('German and French maths, world and patterns questions contain no English (the app language decides)', () => {
+    const ENGLISH = /(What|Which|How|Who|Where|Why|comes|nearest|Count|carefully|belongs|capital city|lives in|this place)/
+    for (const lang of ['de', 'fr'] as const)
+      for (const subject of ['maths', 'world', 'patterns'] as const)
+        for (const step of LADDERS[subject]) {
+          const r = seeded(77)
+          for (let i = 0; i < 200; i++) {
+            const q = step.make(r, lang)
+            const texts = [q.prompt, q.spoken ?? '', q.visual?.kind === 'text' ? q.visual.text : '', ...q.choices.map((c) => c.label ?? '')]
+            for (const t of texts) expect(ENGLISH.test(t), `${lang} ${subject}/${step.id}: ${t}`).toBe(false)
+          }
+        }
+  })
+
   it('every "Did you know?" fact is translated (not left in English)', () => {
     for (const f of FACTS) for (const lang of ['de', 'fr'] as const) expect(f[lang].length > 10 && f[lang] !== f.text, f.text).toBe(true)
   })

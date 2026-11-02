@@ -66,6 +66,15 @@
   color: var(--ink);
   text-align: center;
 }
+/* The line under an English question saying what to do, in the app language. */
+.quiz-help {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: 'Andika', sans-serif;
+  font-size: 0.6em;
+  font-weight: 400;
+  color: var(--muted);
+}
 .quiz-hear {
   width: var(--tap);
   padding: 0;

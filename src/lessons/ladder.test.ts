@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { SUBJECTS } from '@/access/catalogue'
 import { misspellings } from './english'
 import { classLabel, classesOf } from './classes'
-import { adapt, clampLevel, LADDERS, levelRange, makeRound, passMark, stageTags, starsFor, startLevel } from './ladder'
+import { adapt, clampLevel, foreignEnglishStage, LADDERS, levelRange, makeRound, passMark, stageTags, starsFor, startLevel } from './ladder'
 import { seeded } from './question'
 
 describe('skills ladder', () => {
@@ -126,6 +126,26 @@ describe('skills ladder', () => {
         }
         expect(seen.size, `${s}/${step.id}`).toBe(choices)
       }
+    }
+  })
+})
+
+describe('English as a foreign language', () => {
+  it('starts two stages below the class: Klasse 2 / Year 2 reads short words with pictures', () => {
+    expect(foreignEnglishStage(3)).toBe(1)
+    expect(foreignEnglishStage(1)).toBe(0)
+    const { min, max } = levelRange('english', foreignEnglishStage(3))
+    expect(LADDERS.english.slice(min, max + 1).map((s) => s.id)).toContain('match-word')
+  })
+  it('a beginner (class up to Year 2 / Klasse 2, English as a foreign language) never gets past-tense questions', () => {
+    for (let stage = 0; stage <= 3; stage++) {
+      const english = foreignEnglishStage(stage)
+      const { min, max } = levelRange('english', english)
+      for (let level = min; level <= max; level++)
+        for (let seed = 1; seed <= 5; seed++) {
+          const steps = makeRound('english', level, seeded(seed * 31 + level), 50, 'de').map((q) => q.step)
+          expect(steps, `class stage ${stage}, level ${level}`).not.toContain('past-tense')
+        }
     }
   })
 })

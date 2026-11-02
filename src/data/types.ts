@@ -47,6 +47,11 @@ export interface Settings {
   theme: ThemeMode
   /** The app language; null = the device language. */
   lang: Lang | null
+  /**
+   * English level (a ladder stage) set by a parent; null = automatic: the class stage, or two stages lower when
+   * the app is not in English (English is then a foreign language: pictures and short words first).
+   */
+  englishStage: number | null
   /** Reading aloud: the chosen voice (null = best available on the device) and speed. */
   voice: { name: string | null; rate: number }
   /** Reading aloud on, or muted: nothing is read, not even by the speaker buttons (radio and stories keep
@@ -149,6 +154,7 @@ export const DEFAULT_SETTINGS: Settings = {
   child: { name: '', birthMonth: 1, birthYear: new Date().getFullYear() - 6, school: null, accent: ACCENTS[0] },
   theme: 'system',
   lang: null,
+  englishStage: null,
   voice: { name: null, rate: 0.9 },
   readAloud: true,
   pin: null,

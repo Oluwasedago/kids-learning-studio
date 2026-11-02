@@ -46,6 +46,13 @@ export function stageTags(stage: number): StageTags {
 /** The stage that matches an age (age 5 → Stage 1): only a first guess of the class; the parent sets the class. */
 export const stageForAge = (age: number) => Math.max(0, Math.min(6, age - 4))
 
+/**
+ * The English stage of a child who learns English as a foreign language (the app runs in German or French): two
+ * stages below the class, so Klasse 2 or Year 2 (stage 3) starts with pictures and short words, not spelling and
+ * the past tense. Many schools start English (or another foreign language) in the third school year. Pure (tested).
+ */
+export const foreignEnglishStage = (stage: number) => Math.max(0, stage - 2)
+
 /** Where a child of a class (its stage) starts on a subject: the middle step of that stage, not its easiest one. Pure (tested). */
 export function startLevel(subject: Subject, stage: number): number {
   const steps = LADDERS[subject]

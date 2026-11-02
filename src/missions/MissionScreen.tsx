@@ -31,7 +31,8 @@ import './Missions.css'
 export function MissionScreen({ subject, onClose }: { subject: Subject; onClose: () => void }) {
   const t = useT()
   const lang = useLang()
-  const { now, today, stage, progress, settings, updateProgress } = useStudio()
+  const { now, today, stageFor, progress, settings, updateProgress } = useStudio()
+  const stage = stageFor(subject)
   const isTodays = () => missionsFor(now, settings.access, settings.rewards.missionsPerDay).includes(subject) && !(progress.missions[today] ?? []).includes(subject)
   const [counts, setCounts] = useState(isTodays)
   const [level, setLevel] = useState(() => levelOf(progress, subject, stage))
@@ -159,7 +160,15 @@ function Quiz({ subject, level, count, onDone }: { subject: Subject; level: numb
         </small>
       </div>
       <div className="quiz-ask">
-        <p>{q.prompt}</p>
+        <p>
+          {q.prompt}
+          {/* English for a child who reads another language: what to do, in the app language. */}
+          {subject === 'english' && lang !== 'en' && q.step && t.mission.englishHelp[q.step] && (
+            <small className="quiz-help" lang={lang}>
+              {t.mission.englishHelp[q.step]}
+            </small>
+          )}
+        </p>
         {speaks && (
           <button className="secondary quiz-hear" onClick={() => readOut(q.spoken ?? q.prompt, speech)} aria-label={t.mission.hear}>
             <ReadIcon text={q.spoken ?? q.prompt} />

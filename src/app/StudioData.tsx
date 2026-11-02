@@ -2,7 +2,8 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { accessState, earnedSecondsLeft, withStarterAccess } from '@/access/access'
 import { useLocalDoc } from '@/data/localDoc'
 import { DEFAULT_SETTINGS, EMPTY_PROGRESS, EMPTY_USAGE, type Progress, type Settings, type Usage } from '@/data/types'
-import { stageForAge } from '@/lessons/ladder'
+import { deviceLang } from '@/i18n'
+import { foreignEnglishStage, stageForAge } from '@/lessons/ladder'
 import { ageFrom, isoDate } from '@/shared/date'
 import { StudioContext, type StudioState } from './studio'
 
@@ -36,6 +37,9 @@ export function StudioData({ children }: { children: ReactNode }) {
   const today = isoDate(now)
   const age = ageFrom(settings.doc.child.birthMonth, settings.doc.child.birthYear, now)
   const stage = settings.doc.child.school?.stage ?? stageForAge(age)
+  // English has its own level: lower when English is a foreign language (the app is not in English).
+  const lang = settings.doc.lang ?? deviceLang()
+  const englishStage = settings.doc.englishStage ?? (lang === 'en' ? stage : foreignEnglishStage(stage))
   const s = withStarterAccess(settings.doc, age)
   const earnedLeft = earnedSecondsLeft(progress.doc, usage.doc, s.rewards, today)
 
@@ -49,6 +53,7 @@ export function StudioData({ children }: { children: ReactNode }) {
     today,
     age,
     stage,
+    stageFor: (subject) => (subject === 'english' ? englishStage : stage),
     settings: s,
     ready: settings.ready && progress.ready && usage.ready,
     // Every change starts from the same filled-in settings the screens show (a new item keeps its starter

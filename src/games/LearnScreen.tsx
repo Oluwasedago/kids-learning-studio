@@ -18,7 +18,7 @@ const COLORS: Record<Subject, string> = { maths: 'var(--sky-soft)', english: 'va
 /** Learn: the library (places and animals) first, then every enabled subject with the skill being practised now. */
 export function LearnScreen() {
   const t = useT()
-  const { accessOf, progress, stage } = useStudio()
+  const { accessOf, progress, stageFor } = useStudio()
   const lang = useLang()
   const [subject, setSubject] = useState<Subject | null>(null)
   const [shelf, setShelf] = useState<Shelf | null>(null)
@@ -38,7 +38,7 @@ export function LearnScreen() {
       ))}
       {subjects.map((s) => {
         const steps = LADDERS[s]
-        const level = Math.min(levelOf(progress, s, stage), steps.length - 1)
+        const level = Math.min(levelOf(progress, s, stageFor(s)), steps.length - 1)
         const step = steps[level]
         const tags = stageTags(step.stage)
         return (

@@ -1,3 +1,4 @@
+import type { Subject } from '@/access/catalogue'
 import { createContext, useContext } from 'react'
 import type { AccessState } from '@/access/access'
 import type { ItemId } from '@/access/catalogue'
@@ -17,6 +18,8 @@ export interface StudioState {
   age: number
   /** The stage of the child's school class on the skills ladder (the class the parent set, or a guess by age). */
   stage: number
+  /** The stage lessons use for a subject: English has its own (see Settings.englishStage), the rest the class's. */
+  stageFor: (subject: Subject) => number
   settings: Settings
   /** All three documents have been read from the device. */
   ready: boolean

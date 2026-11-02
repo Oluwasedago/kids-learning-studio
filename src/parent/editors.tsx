@@ -99,8 +99,14 @@ export function LanguagePicker() {
  */
 export function ClassEditor() {
   const t = useT()
-  const { settings, updateSettings, updateProgress, stage, age } = useStudio()
+  const { settings, updateSettings, updateProgress, stage, stageFor, age } = useStudio()
   const school = settings.child.school
+  const english = stageFor('english')
+  // A new English level starts English again at that level (levelOf falls back to it).
+  const setEnglish = (next: number | null) => {
+    updateSettings((s) => ({ ...s, englishStage: next }))
+    updateProgress((p) => ({ ...p, levels: { ...p.levels, english: undefined }, recent: { ...p.recent, english: [] } }))
+  }
   const system = school?.system ?? guessSystem()
   const setSchool = (next: { system: SchoolSystem; stage: number }) => {
     updateSettings((s) => ({ ...s, child: { ...s.child, school: next } }))
@@ -136,6 +142,20 @@ export function ClassEditor() {
         <Emoji name="gradcap" size={28} /> {t.setup.classLine(tags.cambridge, tags.us, tags.berlin)} {!school && t.setup.classGuess(age)}
       </p>
       <small className="muted">{t.setup.classNote}</small>
+      <label className="field">
+        <span>{t.setup.englishLevel}</span>
+        <select value={settings.englishStage ?? 'auto'} onChange={(e) => setEnglish(e.target.value === 'auto' ? null : Number(e.target.value))}>
+          <option value="auto">
+            {t.setup.englishAuto} ({classesOf(system).find((c) => c.stage === english)?.label ?? english})
+          </option>
+          {classesOf(system).map((c) => (
+            <option key={c.stage} value={c.stage}>
+              {c.label}
+            </option>
+          ))}
+        </select>
+        <small className="muted">{t.setup.englishLevelNote}</small>
+      </label>
     </>
   )
 }

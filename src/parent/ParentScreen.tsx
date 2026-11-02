@@ -146,9 +146,9 @@ function RewardsEditor() {
 
 function ReportCard() {
   const t = useT()
-  const { settings, updateSettings, progress, usage, now, stage } = useStudio()
+  const { settings, updateSettings, progress, usage, now, stageFor } = useStudio()
   const period = settings.report.period
-  const report = buildReport(progress, usage, period, now, stage, useLang())
+  const report = buildReport(progress, usage, period, now, stageFor, useLang())
   const text = reportText(report, t, settings.child.name)
   const setReport = (change: Partial<typeof settings.report>) => updateSettings((s) => ({ ...s, report: { ...s.report, ...change } }))
   return (

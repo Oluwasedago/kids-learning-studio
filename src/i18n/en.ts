@@ -101,6 +101,7 @@ export const en = {
     trackDone: (reward: string) => `Done! ${reward}`,
   },
   mission: {
+    englishHelp: {} as Partial<Record<string, string>>,
     start: 'Start',
     again: 'Play again',
     hear: 'Hear the question',
@@ -286,6 +287,9 @@ export const en = {
     schoolClass: 'Class',
     classLine: (cambridge: string, us: string, berlin: string) => `Lessons at about ${cambridge} (US ${us}, Berlin ${berlin}).`,
     classNote: 'Lessons start at this class and move up or down with the results, up to one class either way. Change the class when your child moves up: the lessons follow straight away.',
+    englishLevel: 'English level',
+    englishAuto: 'Automatic',
+    englishLevelNote: 'Automatic: the class’s level when the app is in English; two stages lower in other languages (English as a foreign language: pictures and short words first).',
     classGuess: (age: number) => `A first guess for age ${age}; please check it.`,
     colour: 'Colour',
     theme: 'Light or dark',
