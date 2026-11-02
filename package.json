@@ -14,7 +14,8 @@
     "lint": "oxlint",
     "test": "vitest run",
     "preview": "vite preview",
-    "check-private": "node scripts/check-private.mjs --all"
+    "check-private": "node scripts/check-private.mjs --all",
+    "stories": "node scripts/fetch-stories.mjs"
   },
   "dependencies": {
     "@fontsource/andika": "^5.3.0",

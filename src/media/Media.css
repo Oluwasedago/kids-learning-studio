@@ -183,3 +183,33 @@
   top: 0.9rem;
   left: 0.9rem;
 }
+
+/* Stories: the language switch, feed covers, and the link list of a website's stories. */
+.story-langs {
+  grid-column: 1 / -1;
+}
+.station-cover {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-s);
+  object-fit: cover;
+}
+.link-stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+  gap: 0.7rem;
+}
+.link-story {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: center;
+}
+.link-story img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-s);
+}

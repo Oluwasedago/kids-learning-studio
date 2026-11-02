@@ -52,9 +52,11 @@ export interface Collection {
   title: string
   author: string
   emoji: string
-  /** The page on archive.org (credit and source). */
+  /** The page on archive.org (credit and source), or the feed's website. */
   source: string
   tracks: Track[]
+  /** A podcast feed (credit: the broadcaster), not a LibriVox recording. */
+  feed?: boolean
 }
 
 const IA = 'https://archive.org/download/'

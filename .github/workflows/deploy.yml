@@ -8,6 +8,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch: # a "Run workflow" button on the Actions tab
+  # Once a day, so the story list (public/stories.json) gets the newest stories without a push.
+  schedule:
+    - cron: '20 3 * * *'
 
 permissions:
   contents: read
@@ -35,6 +38,10 @@ jobs:
       - run: npm run check-private
       - run: npm run lint
       - run: npm test
+      # The story list: read from the broadcasters' feeds here, because the app itself may not read them
+      # (no CORS). A feed that fails is left out today; this step never stops the deploy.
+      - run: npm run stories
+        continue-on-error: true
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
