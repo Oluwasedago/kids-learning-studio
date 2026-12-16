@@ -1,0 +1,187 @@
+/* Reading and writing practice: shared layout. Words big (at least 28 px), plain print letters (Andika). */
+.practice-body {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding-bottom: 1rem;
+  font-family: 'Andika', system-ui, sans-serif;
+}
+.practice-learn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+}
+.practice-body button {
+  min-height: 3.5rem;
+}
+.practice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.practice-big {
+  font-size: clamp(1.75rem, 6vw, 2.6rem);
+  line-height: 1.25;
+}
+.practice-huge {
+  font-size: clamp(4rem, 18vw, 8rem);
+  line-height: 1;
+}
+.practice-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.practice-ok {
+  color: var(--ink);
+  background: var(--mint-soft);
+  border-radius: var(--radius-s);
+  padding: 0.5rem 0.8rem;
+}
+.practice-bad {
+  color: var(--ink);
+  background: var(--red-soft);
+  border-radius: var(--radius-s);
+  padding: 0.5rem 0.8rem;
+}
+.practice-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 0.8rem;
+}
+.practice-choice {
+  min-height: 5rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  border: 3px solid var(--line);
+  box-shadow: none;
+  font-size: clamp(1.75rem, 6vw, 2.4rem);
+}
+.practice-choice.right {
+  background: var(--mint-soft);
+  border-color: var(--mint);
+}
+.practice-choice.wrong {
+  background: var(--red-soft);
+  border-color: var(--red);
+}
+.practice-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 0.8rem;
+}
+.practice-menu button {
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 7rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+.practice-menu button b {
+  font-size: 1.3rem;
+}
+.practice-menu button small {
+  font-family: 'Andika', system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--muted);
+}
+.practice-input {
+  width: 100%;
+  font-size: clamp(1.75rem, 6vw, 2.4rem);
+  font-family: 'Andika', system-ui, sans-serif;
+}
+.practice-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+}
+.practice-words span {
+  display: inline-grid;
+  justify-items: center;
+}
+.practice-words small {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+/* Today's checklist on Learn. */
+.today-card {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.6rem;
+}
+.today-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.today-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+  gap: 0.6rem;
+}
+.today-list button {
+  justify-content: flex-start;
+  min-height: 4rem;
+  background: var(--sunken);
+  color: var(--ink);
+  box-shadow: none;
+  border-radius: var(--radius-s);
+  text-align: left;
+}
+.today-list button.done {
+  background: var(--mint-soft);
+}
+.today-list small {
+  margin-left: auto;
+  font-family: 'Andika', system-ui, sans-serif;
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .practice-body {
+    gap: 0.7rem;
+  }
+  .practice-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+
+/* Parent: the pasted word list. */
+.word-paste {
+  width: 100%;
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-s);
+  color: var(--ink);
+  background: var(--card);
+}
+
+/* The big letter with its small capital: room for both (line-height 1 cut the capital off). */
+.practice-huge {
+  line-height: 1.2;
+}
+.sound-upper {
+  vertical-align: baseline;
+}
+/* Long titles in the top bar on a narrow phone: one line, cut with "…". */
+.practice-screen .statusbar-left {
+  min-width: 0;
+}
+.practice-screen .statusbar-left h2 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

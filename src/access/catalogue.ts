@@ -20,6 +20,13 @@ export const ITEM_IDS = [
   'advent',
   // The world map: tap a country to learn about it; a quiz to find countries and continents.
   'worldmap',
+  // Reading and writing practice in German (src/practice): timed reading, letter sounds, writing rules, spelling words.
+  'blitzlesen',
+  'lautieren',
+  'schreibregeln',
+  'lernwoerter',
+  // ANTON: a free learning app of its own, opened from here (off until a parent switches it on).
+  'anton',
   // Our own games.
   'memory',
   'builder',
@@ -64,6 +71,11 @@ export const ITEMS: Record<ItemId, Item> = {
   khankids: { id: 'khankids', group: 'learning', emoji: 'gradcap', ready: true, minAge: 4, starter: 'unlocked', offByDefault: true },
   places: { id: 'places', group: 'learning', emoji: 'map', ready: true, minAge: 5, starter: 'unlocked' },
   worldmap: { id: 'worldmap', group: 'learning', emoji: 'globe', ready: true, minAge: 5, starter: 'unlocked' },
+  blitzlesen: { id: 'blitzlesen', group: 'learning', emoji: 'trophy', ready: true, minAge: 6, starter: 'unlocked' },
+  lautieren: { id: 'lautieren', group: 'learning', emoji: 'letters', ready: true, minAge: 6, starter: 'unlocked' },
+  schreibregeln: { id: 'schreibregeln', group: 'learning', emoji: 'memo', ready: true, minAge: 6, starter: 'unlocked' },
+  lernwoerter: { id: 'lernwoerter', group: 'learning', emoji: 'openbook', ready: true, minAge: 6, starter: 'unlocked' },
+  anton: { id: 'anton', group: 'learning', emoji: 'gradcap', ready: true, minAge: 4, starter: 'unlocked', offByDefault: true },
   memory: { id: 'memory', group: 'games', emoji: 'joystick', ready: true, minAge: 4, starter: 'locked' },
   builder: { id: 'builder', group: 'games', emoji: 'memo', ready: true, minAge: 5, starter: 'locked' },
   puzzle: { id: 'puzzle', group: 'games', emoji: 'framed', ready: true, minAge: 4, starter: 'locked' },

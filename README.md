@@ -52,6 +52,13 @@ Developed by Oluwasedago.
 - **Advent calendar in December.** 24 doors (a picture, a word in the app language and in English, a winter fact),
   Christmas around the world in eight countries, and a Christmas word game. Secular; parents can switch it off.
 - **Khan Academy Kids** (off until a parent switches it on): a card on Learn that opens the free app or its store page.
+- **Reading and writing practice in German** (from age 6): Blitzlesen (read the week's word list aloud against
+  the clock; a parent marks mistakes; best time), letter sounds (spaced practice, with short clips a parent
+  records, because device voices say letter names), writing rules (capitals, full stops, nouns and verbs; 80
+  sentences written for this app) and the week's spelling words (hear and write, a sentence, a test). Word lists
+  are typed in by a parent and stay on the device. A "Today" card gives one star when the day's practice is done;
+  reports and a CSV export (counts only) show the progress.
+- **ANTON** (off until a parent switches it on): a card on Learn that opens the free ANTON web app.
 - **Did you know?** A random fact about space, science, nature, the world or history.
 - **Reports for parents:** day, week or month; skills that need help and recent wrong answers; sent by email from
   the parent's own mail app.
@@ -107,6 +114,6 @@ cp .private-words.example.txt .private-words.txt   # then list your own family's
 ```
 
 Where things are: `src/access` (two-layer access control), `src/lessons` (skills ladders, facts),
-`src/missions`, `src/games`, `src/media`, `src/parent`, `src/setup` (wizard, demo), `src/reports`,
+`src/missions`, `src/practice` (reading and writing practice), `src/games`, `src/media`, `src/parent`, `src/setup` (wizard, demo), `src/reports`,
 `src/data` (storage, backup), `src/i18n/en.ts` (every text the app shows). How it fits together:
 [docs/product-map.html](docs/product-map.html).

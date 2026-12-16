@@ -3,7 +3,7 @@ import type { Lang } from '@/i18n'
 import type { SchoolSystem } from '@/lessons/classes'
 import type { ThemeMode } from '@/shared/theme'
 
-// The documents saved on the device (IndexedDB, see kv.ts). All three go into a backup file.
+// The documents saved on the device (IndexedDB, see kv.ts). All of them go into a backup file.
 // Changing a shape later: add fields as optional, or give them a default in DEFAULT_SETTINGS / EMPTY_PROGRESS
 // (useLocalDoc fills missing fields from the defaults), so older backups still restore.
 
@@ -141,7 +141,98 @@ export interface Progress {
   asked: Partial<Record<Subject, string[]>>
   /** Advent doors opened ("YYYY-12-DD"). */
   doors: string[]
+  /** Days ("YYYY-MM-DD") whose practice star ("Heute" card, practice/today.ts) was given: one per day at most. */
+  practiceStars?: string[]
   updatedAt: number
+}
+
+// Reading and writing practice ("Lesen und Schreiben", src/practice). Its own document, so missions and the
+// adaptive levels are not touched. Word lists are typed in by a parent and stay on the device.
+
+/** A word list typed in by a parent: 'blitz' for timed reading (Blitzlesen), 'lern' for spelling (Lernwörter). */
+export interface WordList {
+  id: string
+  kind: 'blitz' | 'lern'
+  title: string
+  words: string[]
+  createdAt: number
+}
+
+/** One timed reading of a whole list. */
+export interface BlitzRun {
+  at: number
+  ms: number
+  words: number
+  errors: number
+  wrong: string[]
+}
+
+/** A letter sound's place in the spaced practice: box 0-3, answers so far, the day it was last practised. */
+export interface SoundCard {
+  box: number
+  seen: number
+  right: number
+  lastDay: string | null
+}
+
+export type WritingKind = 'capitals' | 'fix' | 'stops' | 'nounverb'
+
+export interface WritingRun {
+  at: number
+  kind: WritingKind
+  right: number
+  total: number
+  mistakes: { prompt: string; given: string; answer: string }[]
+}
+
+export interface LernRun {
+  at: number
+  mode: 'listen' | 'sentence' | 'test'
+  right: number
+  total: number
+  wrong: string[]
+}
+
+/** The four parts of the daily practice ("Heute" card). */
+export type PracticePart = 'blitz' | 'sounds' | 'writing' | 'lern'
+
+export interface Practice {
+  wordLists: WordList[]
+  blitz: Record<string, { runs: BlitzRun[]; bestMs: number | null }>
+  sounds: Record<string, SoundCard>
+  /** Finished letter-sound sessions (for the "Heute" card, the report and the CSV). */
+  soundRuns: { at: number; right: number; total: number }[]
+  /** A short recorded clip per sound (data URL), made by a parent. */
+  clips: Record<string, string>
+  /** Writing rounds; `recent` holds the last items asked, so a new round avoids them. */
+  writing: { runs: WritingRun[]; recent: string[] }
+  /** Spelling-word runs per list; `review` = words marked "noch üben", asked first next time. */
+  lern: Record<string, { runs: LernRun[]; review: string[]; known: string[] }>
+  settings: {
+    /** Blitzlesen runs a day (the dots). */
+    blitzPerDay: number
+    /** Mistakes allowed for a new best time. */
+    blitzAllowedErrors: number
+    /** Minutes of practice a day the parent plans for. */
+    dailyMinutes: number
+    /** Letter groups (sch, ei, au…) practised as well as the single letters. */
+    soundsSet2: boolean
+    /** The parts on today's checklist ("Heute" card). */
+    today: Record<PracticePart, boolean>
+  }
+  updatedAt: number
+}
+
+export const EMPTY_PRACTICE: Practice = {
+  wordLists: [],
+  blitz: {},
+  sounds: {},
+  soundRuns: [],
+  clips: {},
+  writing: { runs: [], recent: [] },
+  lern: {},
+  settings: { blitzPerDay: 3, blitzAllowedErrors: 0, dailyMinutes: 20, soundsSet2: false, today: { blitz: true, sounds: true, writing: true, lern: true } },
+  updatedAt: 0,
 }
 
 /** Seconds per area per day ("YYYY-MM-DD" → area → seconds). Areas: "mission:maths", "game:snake", "home"… */
@@ -184,7 +275,7 @@ export const DEFAULT_SETTINGS: Settings = {
 /** How many recent questions per subject a new round avoids (about 6 rounds of 50, or 30 of 10). */
 export const MAX_ASKED = 300
 
-export const EMPTY_PROGRESS: Progress = { stars: {}, missions: {}, scores: {}, attempts: {}, mistakes: [], levels: {}, recent: {}, asked: {}, doors: [], updatedAt: 0 }
+export const EMPTY_PROGRESS: Progress = { stars: {}, missions: {}, scores: {}, attempts: {}, mistakes: [], levels: {}, recent: {}, asked: {}, doors: [], practiceStars: [], updatedAt: 0 }
 
 export const MAX_MISTAKES = 200
 export const EMPTY_USAGE: Usage = { days: {}, earnedUsed: {}, updatedAt: 0 }

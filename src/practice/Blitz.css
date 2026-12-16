@@ -1,0 +1,88 @@
+/* Blitzlesen: list picker, today's dots, the best time, the word grid and the history bars. */
+.blitz-lists {
+  flex-wrap: wrap;
+}
+.blitz-status,
+.blitz-clock,
+.blitz-result {
+  display: grid;
+  gap: 0.7rem;
+}
+.blitz-clock {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.blitz-dot {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+}
+.blitz-dot.done {
+  background: var(--accent);
+}
+.blitz-go {
+  font-size: 1.4rem;
+  min-height: 4rem;
+}
+.blitz-result.best {
+  background: var(--amber-soft);
+}
+.blitz-result p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.blitz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
+  gap: 0.6rem;
+}
+.blitz-word {
+  min-height: 4.2rem;
+  border-radius: var(--radius-s);
+  background: var(--card);
+  color: var(--ink);
+  border: 3px solid var(--line);
+  box-shadow: none;
+  font-family: 'Andika', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 6vw, 2.2rem);
+  padding: 0 0.4rem;
+  user-select: none;
+  touch-action: manipulation;
+}
+.blitz-word.wrong {
+  background: var(--red-soft);
+  border-color: var(--red);
+  text-decoration: line-through;
+}
+.blitz-history {
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.blitz-history svg {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+}
+.blitz-bar {
+  fill: var(--accent);
+}
+.blitz-err {
+  fill: var(--red);
+}
+.blitz-label {
+  fill: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .blitz-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

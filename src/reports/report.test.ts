@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EMPTY_PROGRESS, EMPTY_USAGE } from '@/data/types'
+import { EMPTY_PRACTICE, EMPTY_PROGRESS, EMPTY_USAGE, type Practice } from '@/data/types'
 import { en } from '@/i18n/en'
 import { buildReport, mailtoUrl, periodRange, reportText } from './report'
 
@@ -62,5 +62,45 @@ describe('reports', () => {
     expect(r.needsHelp[0].examples.map((m) => m.prompt)).toEqual(['What is 3 + 4?'])
     expect(r.mistakes).toHaveLength(1)
     expect(reportText(r, en, '')).toContain('What is 3 + 4?')
+  })
+
+  it('leaves the report as it was when there is no practice in the period', () => {
+    const plain = buildReport(progress, usage, 'week', now, 7)
+    const withEmpty = buildReport(progress, usage, 'week', now, 7, 'en', EMPTY_PRACTICE)
+    expect(withEmpty.practice).toBe(null)
+    expect(reportText(withEmpty, en, 'Sam')).toBe(reportText(plain, en, 'Sam'))
+  })
+
+  it('adds the practice: runs, best and first/latest reading time, sounds known, writing accuracy, problem words', () => {
+    const at = (day: string, h: number) => new Date(`${day}T${String(h).padStart(2, '0')}:00:00`).getTime()
+    const practice: Practice = {
+      ...EMPTY_PRACTICE,
+      blitz: {
+        a: {
+          runs: [
+            { at: at('2026-10-19', 10), ms: 60_000, words: 20, errors: 2, wrong: ['wie', 'der'] },
+            { at: at('2026-10-20', 10), ms: 45_000, words: 20, errors: 0, wrong: [] },
+            { at: at('2026-10-12', 10), ms: 30_000, words: 20, errors: 0, wrong: [] }, // last week: not counted
+          ],
+          bestMs: 30_000,
+        },
+      },
+      sounds: { a: { box: 3, seen: 4, right: 4, lastDay: '2026-10-20' }, f: { box: 1, seen: 2, right: 1, lastDay: '2026-10-20' } },
+      soundRuns: [{ at: at('2026-10-20', 11), right: 8, total: 10 }],
+      writing: { runs: [{ at: at('2026-10-21', 9), kind: 'capitals', right: 6, total: 8, mistakes: [{ prompt: 'DER HUND', given: 'der hund', answer: 'Der Hund' }] }], recent: [] },
+      lern: { l: { runs: [{ at: at('2026-10-21', 10), mode: 'test', right: 4, total: 5, wrong: ['wie'] }], review: [], known: [] } },
+    }
+    const r = buildReport(progress, usage, 'week', now, 7, 'en', practice)
+    expect(r.practice).toMatchObject({
+      runs: { blitzlesen: 2, laute: 1, schreiben: 1, lernwoerter: 1 },
+      blitz: { best: 45, first: 60, latest: 45, mistakesPerRun: 1 },
+      sounds: { mastered: 1, total: 25 },
+      writing: { capitals: 0.75 },
+    })
+    expect(r.practice?.problemWords[0]).toBe('wie')
+    const text = reportText(r, en, 'Sam')
+    expect(text).toContain('Reading and writing')
+    expect(text).toContain('Fast reading: best 45 s; first 60 s, latest 45 s; 1 mistakes per read')
+    expect(text).toContain('Which words get a capital? 75 %')
   })
 })

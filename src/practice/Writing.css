@@ -1,0 +1,87 @@
+/* Richtig schreiben: word chips, the run-together passage with tappable gaps, and the noun/verb card. */
+.writing-card {
+  display: grid;
+  gap: 0.9rem;
+}
+.writing-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.writing-chip {
+  min-height: 4rem;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-s);
+  background: var(--card);
+  color: var(--ink);
+  border: 3px solid var(--line);
+  box-shadow: none;
+  font-family: 'Andika', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 6vw, 2.2rem);
+}
+.writing-chip.picked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.writing-chip.right {
+  background: var(--mint-soft);
+  border-color: var(--mint);
+}
+.writing-chip.wrong {
+  background: var(--red-soft);
+  border-color: var(--red);
+}
+.writing-shout {
+  letter-spacing: 0.04em;
+}
+.writing-passage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.6rem;
+  font-size: clamp(1.75rem, 6vw, 2.2rem);
+  line-height: 1.4;
+}
+.writing-passage > span {
+  display: inline-flex;
+  align-items: center;
+}
+.writing-gap {
+  min-width: 2rem;
+  min-height: 3.5rem;
+  padding: 0;
+  margin: 0 0.1rem;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--ink);
+  border: 2px dashed var(--line);
+  box-shadow: none;
+  font-size: inherit;
+}
+.writing-gap.on {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.writing-gap.wrong {
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+.writing-wrong {
+  color: var(--red);
+}
+.writing-should {
+  color: var(--ink);
+  background: var(--mint-soft);
+  border-radius: 0.4rem;
+  padding: 0 0.3rem;
+}
+.writing-card-word {
+  text-align: center;
+}
+.writing-help {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 1.1rem;
+}

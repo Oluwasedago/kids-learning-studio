@@ -2,7 +2,7 @@ import type { Subject } from '@/access/catalogue'
 import { createContext, useContext } from 'react'
 import type { AccessState } from '@/access/access'
 import type { ItemId } from '@/access/catalogue'
-import type { Progress, Settings, Usage } from '@/data/types'
+import type { Practice, Progress, Settings, Usage } from '@/data/types'
 
 /** The screens, in menu order. */
 export const SCREENS = ['home', 'learn', 'games', 'media', 'parents'] as const
@@ -21,13 +21,16 @@ export interface StudioState {
   /** The stage lessons use for a subject: English has its own (see Settings.englishStage), the rest the class's. */
   stageFor: (subject: Subject) => number
   settings: Settings
-  /** All three documents have been read from the device. */
+  /** All documents have been read from the device. */
   ready: boolean
   updateSettings: (change: (s: Settings) => Settings) => void
   progress: Progress
   updateProgress: (change: (p: Progress) => Progress) => void
   usage: Usage
   updateUsage: (change: (u: Usage) => Usage) => void
+  /** Reading and writing practice (src/practice): word lists, runs, letter sounds, clips. */
+  practice: Practice
+  updatePractice: (change: (p: Practice) => Practice) => void
   /** Earned seconds left today. */
   earnedLeft: number
   /** Access state of an item now (two-layer access control). */

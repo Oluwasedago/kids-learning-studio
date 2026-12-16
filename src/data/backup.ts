@@ -9,7 +9,7 @@ import type { Settings } from './types'
 export const BACKUP_APP = 'kids-learning-studio'
 export const BACKUP_FORMAT = 1
 /** The documents a backup may contain (anything else in a file is ignored). */
-export const BACKUP_KEYS = ['settings', 'progress', 'usage'] as const
+export const BACKUP_KEYS = ['settings', 'progress', 'usage', 'practice'] as const
 
 export interface BackupFile {
   app: typeof BACKUP_APP
@@ -38,8 +38,15 @@ export const backupFileName = (now = new Date()) => `kids-learning-studio-${isoD
  */
 export async function saveBackup(backup: BackupFile, now = new Date()): Promise<boolean> {
   const json = JSON.stringify(backup, null, 1)
-  const name = backupFileName(now)
-  const file = new File([json], name, { type: 'application/json' })
+  return shareFile(new File([json], backupFileName(now), { type: 'application/json' }))
+}
+
+/**
+ * Hands any file to the parent (backups, the practice CSV): the share sheet where there is one, otherwise a
+ * download. Returns false when the parent cancelled sharing.
+ */
+export async function shareFile(file: File): Promise<boolean> {
+  const name = file.name
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: name })

@@ -98,3 +98,13 @@ export function rememberAsked(p: Progress, subject: Subject, keys: string[]): Pr
   const before = (p.asked?.[subject] ?? []).filter((k) => !keys.includes(k))
   return { ...p, asked: { ...p.asked, [subject]: [...before, ...keys].slice(-MAX_ASKED) } }
 }
+
+/**
+ * The practice star: one star on a day when everything on the "Heute" practice card is done (practice/today.ts).
+ * Given once per day at most; levels, missions and the other progress stay as they are. Pure (tested).
+ */
+export function awardPracticeStar(p: Progress, day: string): Progress {
+  const given = p.practiceStars ?? []
+  if (given.includes(day)) return p
+  return { ...p, stars: { ...p.stars, [day]: (p.stars[day] ?? 0) + 1 }, practiceStars: [...given, day].slice(-400) }
+}

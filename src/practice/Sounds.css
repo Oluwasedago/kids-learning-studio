@@ -1,0 +1,102 @@
+/* Laute lernen: progress grid coloured by box, the sound card and the parent's clip list. */
+.sounds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr));
+  gap: 0.5rem;
+}
+.sound-cell {
+  display: inline-grid;
+  place-items: center;
+  min-height: 4rem;
+  border-radius: var(--radius-s);
+  font-size: 1.75rem;
+  color: var(--ink);
+  background: var(--sunken);
+}
+i.sound-cell {
+  min-height: 1.2rem;
+  width: 1.2rem;
+  vertical-align: middle;
+}
+.sound-cell.box-0 {
+  background: var(--peach-soft);
+  outline: 2px solid var(--peach);
+}
+.sound-cell.box-1 {
+  background: var(--amber-soft);
+}
+.sound-cell.box-2 {
+  background: var(--mint-soft);
+}
+.sound-cell.box-3 {
+  background: var(--mint);
+  color: #fff;
+}
+.sounds-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+.sound-card {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+  text-align: center;
+}
+.sound-upper {
+  font-size: 0.4em;
+  color: var(--muted);
+}
+.sound-hint {
+  font-size: 1.4rem;
+}
+.sound-play.big {
+  min-height: 5rem;
+  font-size: 1.4rem;
+  padding: 0 2rem;
+}
+.clip-list {
+  display: grid;
+  gap: 0.5rem;
+}
+.clip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.clip-row b {
+  min-width: 3rem;
+  font-size: 1.6rem;
+}
+.clip-row .clip-state {
+  flex: 1;
+  min-width: 6rem;
+  color: var(--muted);
+}
+.clip-recording {
+  height: 0.5rem;
+  width: 6rem;
+  border-radius: 999px;
+  background: var(--red-soft);
+  overflow: hidden;
+}
+.clip-recording::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--red);
+  transform-origin: left;
+  animation: clip-fill 2s linear forwards;
+}
+@keyframes clip-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

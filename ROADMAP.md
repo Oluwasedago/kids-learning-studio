@@ -30,6 +30,15 @@ Legend: **done** · **to verify** (built, needs checking on a device or with a s
 | Story feeds (English and German) built daily by the deploy workflow; Kooky Kids World as links | done; feeds' terms to verify like the radio |
 | Advent calendar (December), Christmas around the world, Christmas words | done |
 | Khan Academy Kids card (off by default) | done; opening the installed app on Fire to verify |
+| Reading and writing practice in German (`src/practice`, own document `practice`, in backups) | done; missions and adaptive levels untouched |
+| Blitzlesen: parent's weekly list (or a built-in starter list), timed reads, words marked wrong, best time ("Pokal"), daily dots, history bars | done; to verify on the Fire tablet: touch targets and holding a word to hear it (needs a German voice) |
+| Laute lernen: letter sounds with written hints, spaced practice (boxes 0-3, 0/1/3/7 days), "say the sound" and "which letter?" | done; hints to check with the class teacher against the class's sound chart (Anlauttabelle) |
+| Recorded sound clips (parent, at most 2 s and 150 KB each, or imported files) | done; to verify: recording and playback on the Fire tablet and in the Amazon Kids browser, and the storage size of about 35 clips |
+| Richtig schreiben: capitals, write it right (paper or typed), where the sentence ends, noun or verb; 80 own sentences, 60 nouns, 60 verbs | done; German wording to check by a native speaker |
+| Lernwörter: parent's weekly spelling words, hear and write (paper or typed), a sentence with a known word, test with trend | done; to verify: a German voice on the Fire tablet (otherwise "Elternmodus": the parent reads the word) |
+| "Heute" practice card: checklist, one star a day when all is done; parent chooses the parts and daily minutes | done |
+| Practice in reports (runs, Blitzlesen times, sounds known, writing accuracy, problem words) and CSV export (counts only) | done; the CSV share sheet on Fire to verify |
+| ANTON card (off by default), opens the ANTON web app | done; opening it in the Amazon Kids browser to verify |
 | Phone layout (320–390 px, larger text) | done; checked automatically for overflow on every screen |
 | Media: LibriVox stories (public domain) | done; recordings are public domain in the USA, to verify per country |
 | Media: parent-approved YouTube videos (youtube-nocookie) | done |
@@ -42,7 +51,9 @@ Legend: **done** · **to verify** (built, needs checking on a device or with a s
 ## Not possible from the code (needs a person or a device)
 
 - Repository "About" text and topics on GitHub: needs the repository owner (the token has no Administration right).
-- Checks on real devices: Amazon Fire voices, Amazon Kids browser, mailto, share sheet, family-call links.
+- Checks on real devices: Amazon Fire voices (a German one for Lernwörter and Blitzlesen), Amazon Kids browser,
+  microphone recording of sound clips, mailto, share sheet, family-call links.
+- The letter-sound hints and clips against the class's own sound chart (ask the teacher).
 - Terms of use of the radio streams (WDR, Fun Kids, Radio France).
 - Native-speaker reading of the German and French texts.
 

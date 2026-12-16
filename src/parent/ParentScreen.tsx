@@ -1,4 +1,4 @@
-import { Minus, Plus, Trash2 } from 'lucide-react'
+import { Plus, Trash2 } from 'lucide-react'
 import { type ChangeEvent, type ReactNode, useRef, useState } from 'react'
 import { useStudio } from '@/app/studio'
 import { sayText, setVoicePreference, useVoices } from '@/audio/say'
@@ -8,10 +8,12 @@ import { MISSION_LENGTHS, passMark, starsFor } from '@/lessons/ladder'
 import type { FamilyBirthday } from '@/data/types'
 import { LOCALES, useLang, useT } from '@/i18n'
 import { callLinkOk, parseYouTube } from '@/media/sources'
-import { buildReport, mailtoUrl, reportText } from '@/reports/report'
+import { buildReport, mailtoUrl, practiceLines, reportText } from '@/reports/report'
 import { updateNow } from '@/shared/autoUpdate'
 import { Emoji } from '@/shared/Emoji'
 import { AccessEditor, ChildEditor } from './editors'
+import { Stepper } from './Stepper'
+import { PracticeParent } from '@/practice/PracticeParent'
 import { ParentGate, RecoveryCode } from './ParentGate'
 import { RecoveryAnswerField } from './RecoveryAnswer'
 import { makePin, newRecoveryCode, normalizeCode } from './pin'
@@ -32,6 +34,9 @@ export function ParentScreen() {
       </Card>
       <Card emoji="chart" title={t.parent.reports} wide>
         <ReportCard />
+      </Card>
+      <Card emoji="openbook" title={t.practice.parent.title} wide>
+        <PracticeParent />
       </Card>
       <Card emoji="locked" title={t.parent.access} wide>
         <AccessEditor />
@@ -95,26 +100,6 @@ function Card({ emoji, title, wide, children }: { emoji: string; title: string; 
   )
 }
 
-function Stepper({ label, value, min, max, step = 1, unit, onChange }: { label: string; value: number; min: number; max: number; step?: number; unit?: string; onChange: (n: number) => void }) {
-  return (
-    <div className="stepper-row">
-      <span>{label}</span>
-      <div className="stepper">
-        <button className="secondary" onClick={() => onChange(Math.max(min, value - step))} disabled={value <= min} aria-label={`${label} −`}>
-          <Minus />
-        </button>
-        <strong>
-          {value}
-          {unit && <small> {unit}</small>}
-        </strong>
-        <button className="secondary" onClick={() => onChange(Math.min(max, value + step))} disabled={value >= max} aria-label={`${label} +`}>
-          <Plus />
-        </button>
-      </div>
-    </div>
-  )
-}
-
 function RewardsEditor() {
   const t = useT()
   const { settings, updateSettings } = useStudio()
@@ -147,9 +132,9 @@ function RewardsEditor() {
 
 function ReportCard() {
   const t = useT()
-  const { settings, updateSettings, progress, usage, now, stageFor } = useStudio()
+  const { settings, updateSettings, progress, usage, practice, now, stageFor } = useStudio()
   const period = settings.report.period
-  const report = buildReport(progress, usage, period, now, stageFor, useLang())
+  const report = buildReport(progress, usage, period, now, stageFor, useLang(), practice)
   const text = reportText(report, t, settings.child.name)
   const setReport = (change: Partial<typeof settings.report>) => updateSettings((s) => ({ ...s, report: { ...s.report, ...change } }))
   return (
@@ -214,6 +199,19 @@ function ReportCard() {
           </>
         )}
       </div>
+      {report.practice && (
+        <div className="report-help">
+          {practiceLines(report.practice, t).map((line, i) =>
+            i === 0 ? (
+              <h4 key={i}>
+                <Emoji name="openbook" size={28} /> {line}
+              </h4>
+            ) : (
+              <p key={i}>{line.replace(/^- /, '')}</p>
+            ),
+          )}
+        </div>
+      )}
       {report.mistakes.length > 0 && (
         <details className="report-mistakes">
           <summary>

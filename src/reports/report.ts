@@ -1,9 +1,11 @@
 import { SUBJECTS, type Subject } from '@/access/catalogue'
-import type { Mistake, Progress, Score, Settings, Usage } from '@/data/types'
+import type { Mistake, Practice, Progress, Score, Settings, Usage, WritingKind } from '@/data/types'
 import type { Strings } from '@/i18n'
 import type { Lang } from '@/i18n'
 import { LADDERS, stageTags } from '@/lessons/ladder'
 import { skillName } from '@/lessons/text'
+import { activeSounds, TOP_BOX } from '@/practice/sounds'
+import type { CsvModule } from '@/practice/today'
 import { levelOf } from '@/progress/progress'
 import { computeStreak } from '@/progress/streak'
 import { areaKind } from '@/progress/usage'
@@ -64,6 +66,60 @@ export interface Report {
   needsHelp: HelpItem[]
   /** Wrong answers in the period, newest first (at most 10). */
   mistakes: Mistake[]
+  /** Reading and writing practice in the period; null when there was none (the report then looks as before). */
+  practice: PracticeReport | null
+}
+
+export interface PracticeReport {
+  runs: Record<CsvModule, number>
+  /** Blitzlesen in seconds: best time, first and latest run of the period; mistakes per run. */
+  blitz: { best: number | null; first: number | null; latest: number | null; mistakesPerRun: number | null }
+  /** Letter sounds in the top box, out of the sounds practised. */
+  sounds: { mastered: number; total: number }
+  /** Richtig schreiben: share right (0-1) per exercise kind. */
+  writing: Partial<Record<WritingKind, number>>
+  /** The words read or written wrong most often (at most 10). */
+  problemWords: string[]
+}
+
+/** The practice part of a report (Blitzlesen, sounds, writing, spelling words) for the days from `first` to `last`. */
+export function practiceReport(p: Practice, first: string, last: string): PracticeReport | null {
+  const inRange = (at: number) => {
+    const d = isoDate(new Date(at))
+    return d >= first && d <= last
+  }
+  const blitzRuns = Object.values(p.blitz).flatMap((b) => b.runs).filter((r) => inRange(r.at)).sort((a, b) => a.at - b.at)
+  const soundRuns = p.soundRuns.filter((r) => inRange(r.at))
+  const writingRuns = p.writing.runs.filter((r) => inRange(r.at))
+  const lernRuns = Object.values(p.lern).flatMap((l) => l.runs).filter((r) => inRange(r.at))
+  if (blitzRuns.length + soundRuns.length + writingRuns.length + lernRuns.length === 0) return null
+
+  const sec = (ms: number) => Math.round(ms / 100) / 10
+  const best = blitzRuns.filter((r) => r.errors <= p.settings.blitzAllowedErrors).reduce<number | null>((b, r) => (b === null || r.ms < b ? r.ms : b), null)
+  const writing: Partial<Record<WritingKind, number>> = {}
+  for (const kind of ['capitals', 'fix', 'stops', 'nounverb'] as const) {
+    const runs = writingRuns.filter((r) => r.kind === kind)
+    const total = runs.reduce((n, r) => n + r.total, 0)
+    if (total > 0) writing[kind] = runs.reduce((n, r) => n + r.right, 0) / total
+  }
+  const counts = new Map<string, number>()
+  const count = (w: string) => counts.set(w, (counts.get(w) ?? 0) + 1)
+  blitzRuns.forEach((r) => r.wrong.forEach(count))
+  lernRuns.forEach((r) => r.wrong.forEach(count))
+  writingRuns.forEach((r) => r.mistakes.forEach((m) => m.answer.split(/\s+/).forEach((w, i) => w && m.given.split(/\s+/)[i] !== w && count(w.replace(/\.$/, '')))))
+  const keys = activeSounds(p.settings.soundsSet2)
+  return {
+    runs: { blitzlesen: blitzRuns.length, laute: soundRuns.length, schreiben: writingRuns.length, lernwoerter: lernRuns.length },
+    blitz: {
+      best: best === null ? null : sec(best),
+      first: blitzRuns.length ? sec(blitzRuns[0].ms) : null,
+      latest: blitzRuns.length ? sec(blitzRuns[blitzRuns.length - 1].ms) : null,
+      mistakesPerRun: blitzRuns.length ? Math.round((blitzRuns.reduce((n, r) => n + r.errors, 0) / blitzRuns.length) * 10) / 10 : null,
+    },
+    sounds: { mastered: keys.filter((k) => (p.sounds[k]?.box ?? -1) >= TOP_BOX).length, total: keys.length },
+    writing,
+    problemWords: [...counts].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([w]) => w),
+  }
 }
 
 /** First and last day of the period containing `now` (week: Monday–Sunday). */
@@ -76,7 +132,7 @@ export function periodRange(period: Period, now: Date): { from: Date; to: Date }
   return { from: new Date(now.getFullYear(), now.getMonth(), 1), to: new Date(now.getFullYear(), now.getMonth() + 1, 0) }
 }
 
-export function buildReport(progress: Progress, usage: Usage, period: Period, now: Date, stageFor: number | ((s: Subject) => number), lang: Lang = 'en'): Report {
+export function buildReport(progress: Progress, usage: Usage, period: Period, now: Date, stageFor: number | ((s: Subject) => number), lang: Lang = 'en', practice?: Practice): Report {
   const stageOf = (s: Subject) => (typeof stageFor === 'number' ? stageFor : stageFor(s))
   const { from, to } = periodRange(period, now)
   const first = isoDate(from)
@@ -145,6 +201,7 @@ export function buildReport(progress: Progress, usage: Usage, period: Period, no
     streak: (({ current, longest }) => ({ current, longest }))(computeStreak(progress.stars, now)),
     needsHelp,
     mistakes: mistakes.slice(0, 10),
+    practice: practice ? practiceReport(practice, first, last) : null,
   }
 }
 
@@ -167,9 +224,24 @@ export function reportText(r: Report, t: Strings, childName: string): string {
       ...h.examples.map((m) => `    ${t.reports.mistakeLine(m.prompt, m.given, m.answer)}`),
     ]),
     '',
+    ...(r.practice ? [...practiceLines(r.practice, t), ''] : []),
     t.reports.footer,
   ]
   return lines.join('\n')
+}
+
+/** The practice section of the email (and of the report on the parent screen): a title, then "- " lines. */
+export function practiceLines(p: PracticeReport, t: Strings): string[] {
+  const P = t.practice.report
+  const kinds = Object.entries(p.writing) as [WritingKind, number][]
+  return [
+    P.title,
+    `- ${P.runs(p.runs.blitzlesen, p.runs.laute, p.runs.schreiben, p.runs.lernwoerter)}`,
+    ...(p.runs.blitzlesen ? [`- ${P.blitz(p.blitz.best, p.blitz.first, p.blitz.latest, p.blitz.mistakesPerRun)}`] : []),
+    `- ${P.sounds(p.sounds.mastered, p.sounds.total)}`,
+    ...(kinds.length ? [`- ${P.writing}: ${kinds.map(([k, v]) => `${t.practice.writing.kinds[k]} ${Math.round(v * 100)} %`).join(', ')}`] : []),
+    ...(p.problemWords.length ? [`- ${P.problemWords}: ${p.problemWords.join(', ')}`] : []),
+  ]
 }
 
 /** A mailto: link that opens the parent's own mail app with the report filled in. */
